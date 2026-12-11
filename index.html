@@ -504,7 +504,7 @@ function dayChart(id,dates,rng={}){ if(!changed(id,[dates.map(dayKey),rng.from?d
 function weekStart(d){ const w=(d.getDay()+6)%7; return addDays(d,-w); }
 function buckets(dates,mode,rng={}){
   const t=today();
-  if(mode==="day") return dailySeries(dates,rng.from?1:14,rng).map(x=>({n:x.n,label:sday(x.d),long:x.d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"}),cur:dayKey(x.d)===dayKey(t)}));
+  if(mode==="day") return dailySeries(dates,1,rng).map(x=>({n:x.n,label:sday(x.d),long:x.d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"}),cur:dayKey(x.d)===dayKey(t)}));
   if(mode==="week"){
     const c=new Map(); dates.forEach(d=>{const k=dayKey(weekStart(d)); c.set(k,(c.get(k)||0)+1);});
     const last=weekStart(rng.to||new Date(Math.max(t,...dates))); let first=rng.from?weekStart(rng.from):(dates.length?weekStart(new Date(Math.min(...dates))):last); if(first>=last) first=addDays(last,-7);
