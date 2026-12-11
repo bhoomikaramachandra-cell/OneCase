@@ -317,7 +317,7 @@
   <div class="tabs" role="tablist" id="tabs">
     <span class="tab-ind" id="tab-ind"></span>
     <button class="tab" role="tab" data-view="waitlist" aria-selected="true">Waitlist</button>
-    <button class="tab" role="tab" data-view="committee" aria-selected="false">Committee Onboarding</button>
+    <button class="tab" role="tab" data-view="committee" aria-selected="false">Organiser Onboarding</button>
   </div>
   <div class="live">
     <span class="pulse" id="pulse"><i></i>Live</span>
@@ -356,7 +356,7 @@
   </section>
 
   <section class="view" id="view-committee">
-    <div class="head"><div><h1>Committee Onboarding</h1></div><div class="headnote" id="c-note"></div></div>
+    <div class="head"><div><h1>Organiser Onboarding</h1></div><div class="headnote" id="c-note"></div></div>
     <div class="filters" id="c-filters"></div>
     <div class="kpis">
       <div class="kpi hero-k loading"><div class="l"><b></b>Colleges onboarded</div><div class="v" data-k="c-colleges">0</div><div class="s" id="c-colleges-s"></div><svg class="spark" id="c-spark" viewBox="0 0 90 30"></svg></div>
@@ -387,7 +387,7 @@ const SOURCES = {
 };
 const REFRESH_SEC = 60;
 /* Waitlist only: rows whose "Referred by" or college looks like a test are left out.
-   (Committee Onboarding shows every row.) */
+   (Organiser Onboarding shows every row.) */
 const WAITLIST_TEST_RE = /\b(demo|test\w*|dummy|sample)\b|^r\d+$/i;
 const TOP_N = 10;
 const BLANK = "Not given";
@@ -888,7 +888,7 @@ async function refresh(manual){
   const errs=[];
   await Promise.all([
     load("waitlist").then(parseWaitlist).catch(e=>errs.push("Waitlist ("+e.message+")")),
-    load("committee").then(parseCommittee).catch(e=>errs.push("Committee Onboarding ("+e.message+")"))
+    load("committee").then(parseCommittee).catch(e=>errs.push("Organiser Onboarding ("+e.message+")"))
   ]);
   const box=$("err"); box.textContent=errs.length?("Couldn't load "+errs.join(", ")+". Check your internet and that the sheet is still published to the web as CSV."):""; box.classList.toggle("show",errs.length>0);
   $("pulse").classList.toggle("off",errs.length===2);
