@@ -1149,6 +1149,36 @@ async function doSignOut(){
 $("signout").addEventListener("click",doSignOut);
 $("denied-out").addEventListener("click",async()=>{ $("denied-out").classList.remove("show"); authMsg(""); const u=fb&&fb.a.currentUser; if(u) setMarker(lc(u.email),"out"); try{ await fb.auth.signOut(fb.a); }catch(e){} signIn(); });
 
+/* ---- diagnostics: why a saved login disappears ---- */
+const DIAG={authErr:null,storedAtLoad:"unknown"};
+(function(){ const of=window.fetch; if(!of) return;
+  window.fetch=async function(input){ const url=typeof input==="string"?input:(input&&input.url)||"";
+    const watch=/securetoken\.googleapis|identitytoolkit\.googleapis/.test(url);
+    try{ const r=await of.apply(this,arguments);
+      if(watch&&!r.ok){ try{ const j=await r.clone().json(); DIAG.authErr=((j.error&&j.error.message)||"")+" (HTTP "+r.status+")"; }catch(e){ DIAG.authErr="HTTP "+r.status; } }
+      return r;
+    }catch(e){ if(watch) DIAG.authErr="network error ("+(navigator.onLine?"online":"offline")+")"; throw e; } };
+})();
+function probeStored(){
+  const k="firebase:authUser:"+FIREBASE_CONFIG.apiKey+":[DEFAULT]";
+  try{ if(localStorage.getItem(k)) return Promise.resolve("yes"); }catch(e){}
+  return new Promise(res=>{ let done=false; const fin=v=>{ if(!done){ done=true; res(v); } };
+    try{ const rq=indexedDB.open("firebaseLocalStorageDb");
+      rq.onupgradeneeded=e=>{ e.target.transaction.abort(); fin("no"); };
+      rq.onerror=()=>fin("no");
+      rq.onsuccess=()=>{ const db=rq.result; try{ if(!db.objectStoreNames.contains("firebaseLocalStorage")){ db.close(); fin("no"); return; }
+        const g=db.transaction("firebaseLocalStorage","readonly").objectStore("firebaseLocalStorage").get(k);
+        g.onsuccess=()=>{ db.close(); fin(g.result?"yes":"no"); }; g.onerror=()=>{ db.close(); fin("unknown"); }; }catch(e){ try{db.close();}catch(_){} fin("unknown"); } };
+    }catch(e){ fin("unknown"); }
+    setTimeout(()=>fin("unknown"),1500); });
+}
+function lostReason(){
+  if(DIAG.storedAtLoad==="no") return "This browser had no saved login for the site when the page opened. Usually: browser data/cookies were cleared, a private/incognito window, a different browser or app (e.g. the link opened inside Slack instead of Chrome), or a different phone/computer.";
+  if(DIAG.authErr) return "The saved login was there, but Google/Firebase refused to renew it: "+DIAG.authErr+".";
+  if(DIAG.storedAtLoad==="yes") return "The saved login was there, but Firebase dropped it without an error message.";
+  return "Couldn't tell whether a saved login was there.";
+}
+
 async function initAuth(){
   if(/^PASTE/.test(FIREBASE_CONFIG.apiKey)||/^PASTE/.test(OWNER_EMAIL)){
     showAuth(); $("gbtn").disabled=true;
@@ -1159,15 +1189,29 @@ async function initAuth(){
     authMsg("Google sign-in only works from the website link (https://…). Open the hosted dashboard instead of the file on your computer.","warn"); return;
   }
   try{
+    DIAG.storedAtLoad=await probeStored();
     const [app,auth,fs]=await Promise.all([import(FB_SDK+"firebase-app.js"),import(FB_SDK+"firebase-auth.js"),import(FB_SDK+"firebase-firestore.js")]);
     const inst=app.initializeApp(FIREBASE_CONFIG);
-    fb={auth,fs,a:auth.getAuth(inst),db:fs.getFirestore(inst)};
-    // Stay signed in on this browser (survives refresh, closing the tab and the next day) until "Sign out".
-    await auth.setPersistence(fb.a,auth.browserLocalPersistence);
+    // Stay signed in on this browser (survives refresh, new tabs and the next day) until "Sign out".
+    // The storage is fixed once here (no switching on every load), so several open tabs can't wipe each other's login.
+    let a;
+    try{ a=auth.initializeAuth(inst,{persistence:[auth.indexedDBLocalPersistence,auth.browserLocalPersistence],popupRedirectResolver:auth.browserPopupRedirectResolver}); }
+    catch(e){ a=auth.getAuth(inst); }
+    fb={auth,fs,a,db:fs.getFirestore(inst)};
+    let nullT=null;
     auth.onAuthStateChanged(fb.a,u=>{
+      clearTimeout(nullT);
       if(u){ onSignedIn(u); return; }
-      // Not signed in. If this browser was signed in last time and nobody clicked Sign out, remember that it was lost.
-      const m=getMarker(); if(m&&m.state==="in") setMarker(m.email,"lost",{since:m.since||m.at,lostAt:Date.now()});
+      const m=getMarker();
+      if(m&&m.state==="in"){
+        // Was signed in. Give other tabs a moment to settle before showing the login screen.
+        nullT=setTimeout(()=>{
+          if(fb.a.currentUser) return;
+          setMarker(m.email,"lost",{since:m.since||m.at,lostAt:Date.now(),reason:lostReason(),dev:m.dev||""});
+          showAuth();
+        },2500);
+        return;
+      }
       showAuth();
     });
   }catch(e){ showAuth(); authMsg("Couldn't load Google sign-in. Check your internet connection and reload the page."); }
@@ -1217,7 +1261,7 @@ async function onSignedIn(u){
     if(fresh){
       takeProblems().forEach(p=>logEvent("problem",p.text+" ("+whenTxt(p.at)+")"));
       if(prev&&prev.state==="lost"){
-        logEvent("lost","Got logged out without clicking Sign out"+(sameUser?"":" (as "+prev.email+")")+". Was signed in since "+whenTxt(prev.since||prev.at)+"; found logged out on "+whenTxt(prev.lostAt||Date.now())+". Usually the browser cleared its saved data for this site.");
+        logEvent("lost","Got logged out without clicking Sign out"+(sameUser?"":" (as "+prev.email+")")+". Was signed in since "+whenTxt(prev.since||prev.at)+"; found logged out on "+whenTxt(prev.lostAt||Date.now())+". Why: "+(prev.reason||"not recorded")+(navigator.onLine?"":" (phone was offline)"));
       }
       let why;
       if(!prev) why="First sign-in on this browser (new device, private/incognito window, or the browser's data was cleared)";
@@ -1225,7 +1269,7 @@ async function onSignedIn(u){
       else if(prev.state==="out") why=sameUser?"Signed in again after signing out":"Switched from "+prev.email;
       else why=sameUser?"Signed in":"Switched from "+prev.email;
       logEvent("signin",why);
-      setMarker(email,"in",{since:Date.now()});
+      setMarker(email,"in",{since:Date.now(),dev:deviceName()});
       sessionStorage.setItem(tabK,"1");
       fs.updateDoc(ref,{lastLogin:fs.serverTimestamp(),loginCount:fs.increment(1),name:me.name,photo:me.photo}).catch(()=>{});
     }else{
@@ -1235,7 +1279,7 @@ async function onSignedIn(u){
         logEvent("open","Opened the dashboard, already signed in"+since);
         fs.updateDoc(ref,{lastLogin:fs.serverTimestamp(),loginCount:fs.increment(1),name:me.name,photo:me.photo}).catch(()=>{});
       }
-      setMarker(email,"in",{since:sameUser&&prev.since?prev.since:Date.now()});
+      setMarker(email,"in",{since:sameUser&&prev.since?prev.since:Date.now(),dev:deviceName()});
     }
     beat();
     setUser(u,role); hideAuth(); startDashboard();
