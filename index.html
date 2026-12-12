@@ -379,7 +379,7 @@
   .tab.adm{display:none} body.is-admin .tab.adm{display:inline-block}
 
   /* ================= admin ================= */
-  .adm-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+  .adm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
   @media (max-width:1000px){.adm-grid{grid-template-columns:minmax(0,1fr)}}
   .addf{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:10px;margin-bottom:6px}
   .addf input,.addf select{appearance:none;-webkit-appearance:none;height:44px;border:1px solid var(--line);background:var(--cream-lt);border-radius:12px;padding:0 14px;font:inherit;font-size:14px;color:var(--ink);min-width:0;transition:border-color .2s,box-shadow .2s}
@@ -391,7 +391,7 @@
   .hint b{color:var(--ink-2)}
   @media (max-width:640px){.addf{grid-template-columns:minmax(0,1fr) 120px}.addf .btn-p{grid-column:1/-1}}
   .mt{width:100%;border-collapse:collapse;font-size:13px}
-  .mt th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--ink-3);font-weight:800;padding:8px 10px;border-bottom:1px solid var(--line)}
+  .mt th{white-space:nowrap;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--ink-3);font-weight:800;padding:8px 10px;border-bottom:1px solid var(--line)}
   .mt td{padding:10px;border-bottom:1px solid #F1E8D8;vertical-align:middle}
   .mt tr{animation:aUp .5s var(--ease) both}
   .mt tr:hover td{background:#FBF7EF}
@@ -401,8 +401,9 @@
   .mt .em small{display:block;color:var(--ink-3);font-size:11px}
   .mt select{appearance:none;-webkit-appearance:none;height:32px;border:1px solid var(--line);background:var(--cream-lt);border-radius:9px;padding:0 26px 0 10px;font:inherit;font-size:12px;font-weight:700;color:var(--ink);cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--sage-dk) 50%),linear-gradient(135deg,var(--sage-dk) 50%,transparent 50%);background-position:calc(100% - 14px) 14px,calc(100% - 10px) 14px;background-size:4px 4px;background-repeat:no-repeat}
   .mt .muted{color:var(--ink-3)}
-  .xbtn{appearance:none;border:1px solid transparent;background:none;color:var(--ink-3);width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:16px;line-height:1;transition:all .2s}
-  .xbtn:hover{background:#FBEDEE;color:var(--burg);border-color:#EBC5CB}
+  .xbtn{appearance:none;border:1px solid #EBC5CB;background:#FDF5F6;color:var(--burg);height:32px;padding:0 12px;border-radius:9px;cursor:pointer;font:inherit;font-size:12px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:all .2s}
+  .xbtn svg{width:14px;height:14px}
+  .xbtn:hover{background:var(--burg);color:var(--cream);border-color:var(--burg)}
   .tscroll{overflow-x:auto;margin:0 -4px;padding:0 4px}
   .log{list-style:none;margin:0;padding:0;max-height:560px;overflow:auto}
   .log li{display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid #F1E8D8;animation:aUp .5s var(--ease) both}
@@ -413,6 +414,26 @@
   .log .m small{color:var(--ink-3);font-size:12px}
   .log time{font-size:12px;color:var(--sage-dk);font-weight:700;white-space:nowrap}
   .empty{color:var(--ink-3);font-size:13px;padding:14px 0}
+  .ev{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .ev::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .ev.in{background:#E3EFE5;color:#2F6B45} .ev.open{background:var(--sage-xl);color:var(--sage-dk)} .ev.out{background:var(--cream);color:#7A5B3A}
+  .ev.lost{background:#FBE9D9;color:#A2541B} .ev.denied{background:#F6E3E6;color:var(--burg)} .ev.adm{background:#EDE6F3;color:#5B3D7A}
+  .evkey ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:12.5px;color:var(--ink-2)}
+  .evkey li{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:start}
+  .evkey .ev{justify-self:start}
+  .lg-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .lg-bar .seg{flex-wrap:wrap}
+  .lg-bar .seg .n{margin-left:6px;font-size:10px;opacity:.7}
+  .lg-bar select{appearance:none;-webkit-appearance:none;height:36px;border:1px solid var(--line);background:var(--cream-lt);border-radius:10px;padding:0 30px 0 12px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);max-width:280px;background-image:linear-gradient(45deg,transparent 50%,var(--sage-dk) 50%),linear-gradient(135deg,var(--sage-dk) 50%,transparent 50%);background-position:calc(100% - 16px) 16px,calc(100% - 11px) 16px;background-size:5px 5px;background-repeat:no-repeat}
+  .mt.lg td{vertical-align:top}
+  .mt .when b{display:block;font-weight:700;white-space:nowrap} .mt .when small{color:var(--ink-3);font-size:11px}
+  .mt .det{min-width:240px;max-width:420px;color:var(--ink-2);line-height:1.45}
+  .mt .dev{white-space:nowrap;font-size:12px}
+  .online{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:#2F6B45}
+  .online i{width:8px;height:8px;border-radius:50%;background:#3FA35E;position:relative}
+  .online i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#3FA35E;animation:ping 1.8s ease-out infinite}
+  @media (max-width:640px){.evkey li{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -525,33 +546,44 @@
   </section>
 
   <section class="view" id="view-admin">
-    <div class="head"><div><h1>Admin</h1></div><div class="headnote">Manage who can open the dashboard and see who signed in.</div></div>
+    <div class="head"><div><h1>Admin</h1></div><div class="headnote">Manage who can open the dashboard and see everything that happened.</div></div>
     <div class="kpis">
       <div class="kpi hero-k"><div class="l"><b></b>People with access</div><div class="v" id="a-members">0</div><div class="s" id="a-members-s"></div></div>
-      <div class="kpi"><div class="l"><b></b>Admins</div><div class="v" id="a-admins">0</div><div class="s">Can add &amp; remove people</div></div>
-      <div class="kpi"><div class="l"><b></b>Sign-ins today</div><div class="v" id="a-today">0</div><div class="s" id="a-today-s"></div></div>
+      <div class="kpi"><div class="l"><b></b>Online now</div><div class="v" id="a-online">0</div><div class="s" id="a-online-s"></div></div>
+      <div class="kpi"><div class="l"><b></b>Visits today</div><div class="v" id="a-today">0</div><div class="s" id="a-today-s"></div></div>
       <div class="kpi"><div class="l"><b></b>Active in last 7 days</div><div class="v" id="a-active">0</div><div class="s">Different people</div></div>
     </div>
     <div class="adm-grid">
-      <div>
-        <div class="card">
-          <div class="ch"><h2>Give access</h2></div>
-          <form class="addf" id="addf" autocomplete="off">
-            <input type="email" id="add-email" placeholder="name@gmail.com" required>
-            <select id="add-role"><option value="viewer">Viewer</option><option value="admin">Admin</option></select>
-            <button class="btn-p" id="add-btn" type="submit">Add person</button>
-          </form>
-          <p class="hint"><b>Viewer</b> can see the dashboard. <b>Admin</b> can also add or remove people and see the sign-in log. They sign in with this exact Google email.</p>
-        </div>
-        <div class="card">
-          <div class="ch"><h2>People with access</h2><span class="tot" id="a-list-t">…</span></div>
-          <div class="tscroll"><table class="mt"><thead><tr><th>Person</th><th>Access</th><th>Last sign-in</th><th>Sign-ins</th><th>Added by</th><th></th></tr></thead><tbody id="a-list"><tr><td colspan="6"><div class="sk"></div><div class="sk"></div></td></tr></tbody></table></div>
-        </div>
-      </div>
       <div class="card">
-        <div class="ch"><h2>Sign-in log</h2><span class="tot" id="a-log-t">…</span></div>
-        <ul class="log" id="a-log"><li><div class="sk" style="width:100%"></div></li></ul>
+        <div class="ch"><h2>Give access</h2></div>
+        <form class="addf" id="addf" autocomplete="off">
+          <input type="email" id="add-email" placeholder="name@gmail.com" required>
+          <select id="add-role"><option value="viewer">Viewer</option><option value="admin">Admin</option></select>
+          <button class="btn-p" id="add-btn" type="submit">Add person</button>
+        </form>
+        <p class="hint"><b>Viewer</b> can see the dashboard. <b>Admin</b> can also add or remove people and see the activity log. They sign in with this exact Google email.</p>
       </div>
+      <div class="card evkey">
+        <div class="ch"><h2>What the log means</h2></div>
+        <ul>
+          <li><span class="ev in">Signed in</span> Logged in with Google, and why (first time on this browser, after signing out, after being logged out on its own).</li>
+          <li><span class="ev open">Opened dashboard</span> Came back while still signed in. No login needed.</li>
+          <li><span class="ev out">Signed out</span> Clicked Sign out.</li>
+          <li><span class="ev lost">Logged out by itself</span> Session ended without Sign out (browser cleared data, etc.). Recorded when they sign in again.</li>
+          <li><span class="ev denied">Blocked: no access</span> Tried with an email that isn't on the list.</li>
+          <li><span class="ev adm">Access changed</span> An admin added, removed or changed someone.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><h2>People with access</h2><span class="tot" id="a-list-t">…</span></div>
+      <div class="tscroll"><table class="mt"><thead><tr><th>Person</th><th>Access</th><th>Last active</th><th>Visits</th><th>Added by</th><th>Remove</th></tr></thead><tbody id="a-list"><tr><td colspan="6"><div class="sk"></div><div class="sk"></div></td></tr></tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="ch"><h2>Activity log</h2><span class="tot" id="a-log-t">…</span></div>
+      <div class="lg-bar"><div class="seg" id="lg-type"></div><select id="lg-who" aria-label="Person"><option value="">Everyone</option></select></div>
+      <div class="tscroll"><table class="mt lg"><thead><tr><th>When</th><th>Person</th><th>What happened</th><th>Details</th><th>Device</th></tr></thead><tbody id="a-log"><tr><td colspan="5"><div class="sk"></div><div class="sk"></div></td></tr></tbody></table></div>
+      <button class="more" id="lg-more" type="button" hidden>Show more</button>
     </div>
   </section>
 </main>
@@ -1098,9 +1130,35 @@ function setUser(u,role){
 }
 $("ubtn").addEventListener("click",e=>{ e.stopPropagation(); $("umenu").classList.toggle("open"); });
 document.addEventListener("click",e=>{ if(!e.target.closest("#user")) $("umenu").classList.remove("open"); });
-async function doSignOut(){ try{ admUnsub.forEach(f=>f()); await fb.auth.signOut(fb.a); }catch(e){} location.hash=""; location.reload(); }
+/* ---- why-did-this-happen memory, kept in this browser ---- */
+let signInClicked=false;
+const MK="oc-auth-state";
+const getMarker=()=>{ try{ return JSON.parse(localStorage.getItem(MK)||"null"); }catch(e){ return null; } };
+const setMarker=(email,state,extra={})=>{ try{ localStorage.setItem(MK,JSON.stringify({email,state,at:Date.now(),...extra})); }catch(e){} };
+const PK="oc-auth-problems";
+function rememberProblem(text){ try{ const a=JSON.parse(localStorage.getItem(PK)||"[]"); a.push({text,at:Date.now()}); localStorage.setItem(PK,JSON.stringify(a.slice(-5))); }catch(e){} }
+function takeProblems(){ try{ const a=JSON.parse(localStorage.getItem(PK)||"[]"); localStorage.removeItem(PK); return a; }catch(e){ return []; } }
+const whenTxt=ms=>new Date(ms).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+
+function deviceName(){
+  const ua=navigator.userAgent, touch=navigator.maxTouchPoints>0;
+  let os=/Android/.test(ua)?"Android":/iPhone/.test(ua)?"iPhone":/iPad/.test(ua)?"iPad":/Mac OS X/.test(ua)?(touch?"iPad":"Mac"):/Windows/.test(ua)?"Windows":/CrOS/.test(ua)?"Chromebook":/Linux/.test(ua)?(touch?"Android (desktop site)":"Linux"):"Other";
+  const br=/Edg\//.test(ua)?"Edge":/OPR\//.test(ua)?"Opera":/SamsungBrowser/.test(ua)?"Samsung Internet":/CriOS|Chrome\//.test(ua)?"Chrome":/FxiOS|Firefox\//.test(ua)?"Firefox":/Safari\//.test(ua)?"Safari":"Browser";
+  const inApp=/Slack|FBAN|FBAV|Instagram|LinkedInApp|WhatsApp/.test(ua)?" (in-app browser)":"";
+  return br+inApp+" · "+os;
+}
+function logEvent(type,detail,who){
+  who=who||me; if(!fb||!who) return Promise.resolve();
+  return fb.fs.addDoc(fb.fs.collection(fb.db,"logins"),{type,detail:detail||"",email:who.email,name:who.name||"",photo:who.photo||"",at:fb.fs.serverTimestamp(),device:deviceName()}).catch(()=>{});
+}
+const timeout=ms=>new Promise(r=>setTimeout(r,ms));
+
+async function doSignOut(){
+  try{ admUnsub.forEach(f=>f()); if(me){ await Promise.race([logEvent("signout","Clicked Sign out"),timeout(2000)]); setMarker(me.email,"out"); } await fb.auth.signOut(fb.a); }catch(e){}
+  location.hash=""; location.reload();
+}
 $("signout").addEventListener("click",doSignOut);
-$("denied-out").addEventListener("click",async()=>{ $("denied-out").classList.remove("show"); authMsg(""); try{ await fb.auth.signOut(fb.a); }catch(e){} signIn(); });
+$("denied-out").addEventListener("click",async()=>{ $("denied-out").classList.remove("show"); authMsg(""); const u=fb&&fb.a.currentUser; if(u) setMarker(lc(u.email),"out"); try{ await fb.auth.signOut(fb.a); }catch(e){} signIn(); });
 
 async function initAuth(){
   if(/^PASTE/.test(FIREBASE_CONFIG.apiKey)||/^PASTE/.test(OWNER_EMAIL)){
@@ -1115,30 +1173,39 @@ async function initAuth(){
     const [app,auth,fs]=await Promise.all([import(FB_SDK+"firebase-app.js"),import(FB_SDK+"firebase-auth.js"),import(FB_SDK+"firebase-firestore.js")]);
     const inst=app.initializeApp(FIREBASE_CONFIG);
     fb={auth,fs,a:auth.getAuth(inst),db:fs.getFirestore(inst)};
-    // Stay signed in only while this tab is open — closing the tab signs you out.
-    await auth.setPersistence(fb.a,auth.browserSessionPersistence);
-    auth.onAuthStateChanged(fb.a,u=>{ u?onSignedIn(u):showAuth(); });
+    // Stay signed in on this browser (survives refresh, closing the tab and the next day) until "Sign out".
+    await auth.setPersistence(fb.a,auth.browserLocalPersistence);
+    auth.onAuthStateChanged(fb.a,u=>{
+      if(u){ onSignedIn(u); return; }
+      // Not signed in. If this browser was signed in last time and nobody clicked Sign out, remember that it was lost.
+      const m=getMarker(); if(m&&m.state==="in") setMarker(m.email,"lost",{since:m.since||m.at,lostAt:Date.now()});
+      showAuth();
+    });
   }catch(e){ showAuth(); authMsg("Couldn't load Google sign-in. Check your internet connection and reload the page."); }
 }
 
 async function signIn(){
   if(!fb) return; const b=$("gbtn"); b.classList.add("busy"); b.disabled=true; authMsg(""); $("denied-out").classList.remove("show");
+  signInClicked=true;
   try{
     const p=new fb.auth.GoogleAuthProvider(); p.setCustomParameters({prompt:"select_account"});
     await fb.auth.signInWithPopup(fb.a,p);
   }catch(e){
+    signInClicked=false;
     const c=(e&&e.code)||"";
-    if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"){}
-    else if(c==="auth/popup-blocked") authMsg("Your browser blocked the Google pop-up. Allow pop-ups for this site, then try again.");
-    else if(c==="auth/unauthorized-domain") authMsg("This website address isn't approved in Firebase yet. Add it under Authentication → Settings → Authorized domains.");
-    else if(c==="auth/network-request-failed") authMsg("No internet connection. Check it and try again.");
-    else authMsg("Sign-in didn't work: "+(e.message||c));
+    if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"){ rememberProblem("Closed the Google window before finishing"); }
+    else if(c==="auth/popup-blocked"){ rememberProblem("Browser blocked the Google pop-up"); authMsg("Your browser blocked the Google pop-up. Allow pop-ups for this site, then try again."); }
+    else if(c==="auth/unauthorized-domain"){ rememberProblem("Website address not approved in Firebase"); authMsg("This website address isn't approved in Firebase yet. Add it under Authentication → Settings → Authorized domains."); }
+    else if(c==="auth/network-request-failed"){ rememberProblem("No internet while signing in"); authMsg("No internet connection. Check it and try again."); }
+    else { rememberProblem("Sign-in error: "+(c||e.message)); authMsg("Sign-in didn't work: "+(e.message||c)); }
   }finally{ b.classList.remove("busy"); b.disabled=false; }
 }
 $("gbtn").addEventListener("click",signIn);
 
 async function onSignedIn(u){
-  const {fs}=fb, email=lc(u.email);
+  const {fs}=fb, email=lc(u.email), who={email,name:u.displayName||"",photo:u.photoURL||""};
+  const fresh=signInClicked; signInClicked=false;
+  const prev=getMarker();
   $("boot-t").textContent="Checking your access…"; $("boot").classList.remove("done");
   try{
     const ref=fs.doc(fb.db,"users",email);
@@ -1148,18 +1215,40 @@ async function onSignedIn(u){
       snap=await fs.getDoc(ref);
     }
     if(!snap.exists()){
+      const dk="oc-denied-"+email;
+      if(!sessionStorage.getItem(dk)){ sessionStorage.setItem(dk,"1");
+        const was=prev&&prev.email===email&&(prev.state==="in"||prev.state==="lost");
+        logEvent("denied",was?"Had access before, but this email is no longer on the list (access removed)":"Tried to sign in, but this email isn't on the access list",who); }
       showAuth(); authMsg(u.email+" doesn't have access yet. Ask an admin to add this email, or use a different Google account.");
       $("denied-out").classList.add("show"); return;
     }
     const role=snap.data().role==="admin"?"admin":"viewer";
-    me={email,role,name:u.displayName||"",photo:u.photoURL||""};
-    // log this sign-in once per tab session
-    const k="oc-logged-"+u.uid;
-    if(!sessionStorage.getItem(k)){
-      sessionStorage.setItem(k,"1");
+    me={...who,role};
+    const tabK="oc-tab-"+u.uid, sameUser=prev&&prev.email===email;
+    if(fresh){
+      takeProblems().forEach(p=>logEvent("problem",p.text+" ("+whenTxt(p.at)+")"));
+      if(prev&&prev.state==="lost"){
+        logEvent("lost","Got logged out without clicking Sign out"+(sameUser?"":" (as "+prev.email+")")+". Was signed in since "+whenTxt(prev.since||prev.at)+"; found logged out on "+whenTxt(prev.lostAt||Date.now())+". Usually the browser cleared its saved data for this site.");
+      }
+      let why;
+      if(!prev) why="First sign-in on this browser (new device, private/incognito window, or the browser's data was cleared)";
+      else if(prev.state==="lost") why="Signed in again after being logged out on its own";
+      else if(prev.state==="out") why=sameUser?"Signed in again after signing out":"Switched from "+prev.email;
+      else why=sameUser?"Signed in":"Switched from "+prev.email;
+      logEvent("signin",why);
+      setMarker(email,"in",{since:Date.now()});
+      sessionStorage.setItem(tabK,"1");
       fs.updateDoc(ref,{lastLogin:fs.serverTimestamp(),loginCount:fs.increment(1),name:me.name,photo:me.photo}).catch(()=>{});
-      fs.addDoc(fs.collection(fb.db,"logins"),{email,name:me.name,photo:me.photo,at:fs.serverTimestamp(),device:deviceName()}).catch(()=>{});
+    }else{
+      if(!sessionStorage.getItem(tabK)){
+        sessionStorage.setItem(tabK,"1");
+        const since=sameUser&&prev.since?" · signed in since "+whenTxt(prev.since):"";
+        logEvent("open","Opened the dashboard, already signed in"+since);
+        fs.updateDoc(ref,{lastLogin:fs.serverTimestamp(),loginCount:fs.increment(1),name:me.name,photo:me.photo}).catch(()=>{});
+      }
+      setMarker(email,"in",{since:sameUser&&prev.since?prev.since:Date.now()});
     }
+    beat();
     setUser(u,role); hideAuth(); startDashboard();
     if(role==="admin") watchAdmin();
     if(location.hash==="#admin") showTab(role==="admin"?"admin":"waitlist");
@@ -1169,15 +1258,13 @@ async function onSignedIn(u){
     $("denied-out").classList.add("show");
   }
 }
-function deviceName(){
-  const ua=navigator.userAgent;
-  const os=/Android/.test(ua)?"Android":/iPhone|iPad/.test(ua)?"iPhone/iPad":/Mac OS X/.test(ua)?"Mac":/Windows/.test(ua)?"Windows":/Linux/.test(ua)?"Linux":"Other";
-  const br=/Edg\//.test(ua)?"Edge":/OPR\//.test(ua)?"Opera":/Chrome\//.test(ua)?"Chrome":/Firefox\//.test(ua)?"Firefox":/Safari\//.test(ua)?"Safari":"Browser";
-  return br+" · "+os;
-}
+/* "online now": a small heartbeat while the dashboard is open and visible */
+function beat(){ if(me&&fb&&document.visibilityState==="visible") fb.fs.updateDoc(fb.fs.doc(fb.db,"users",me.email),{lastSeen:fb.fs.serverTimestamp()}).catch(()=>{}); }
+setInterval(beat,4*60*1000);
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") beat(); });
 
 /* ================= admin page ================= */
-let admUsers=[], admLogs=[];
+let admUsers=[], admLogs=[], lgType="all", lgWho="", lgN=50;
 const tsDate=t=>t&&t.toDate?t.toDate():null;
 function ago(d){
   if(!d) return "—"; const s=Math.round((Date.now()-d)/1000);
@@ -1186,53 +1273,91 @@ function ago(d){
   return d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:d.getFullYear()!==new Date().getFullYear()?"numeric":undefined});
 }
 const fullTime=d=>d?d.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"";
+function whenCell(d){
+  const t0=new Date(); t0.setHours(0,0,0,0); const y0=new Date(t0-86400e3);
+  const hm=d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});
+  const day=d>=t0?"Today":d>=y0?"Yesterday":d.toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+  return `<b>${day}, ${hm}</b><small>${ago(d)}</small>`;
+}
+const EV={
+  signin:{l:"Signed in",c:"in"}, open:{l:"Opened dashboard",c:"open"}, signout:{l:"Signed out",c:"out"},
+  lost:{l:"Logged out by itself",c:"lost"}, denied:{l:"Blocked: no access",c:"denied"}, problem:{l:"Sign-in problem",c:"lost"},
+  admin:{l:"Access changed",c:"adm"}, old:{l:"Opened (older log)",c:"open"}
+};
+const evOf=l=>EV[l.type]?l.type:"old";
+const LGF=[["all","All"],["signin","Sign-ins"],["open","Opened"],["signout","Sign-outs"],["lost","Logged out by itself"],["denied","Blocked"],["admin","Access changes"]];
+$("lg-type").innerHTML=LGF.map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${k==="all"}">${l}<span class="n" data-n="${k}"></span></button>`).join("");
+$("lg-type").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; lgType=b.dataset.t; lgN=50; $("lg-type").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); renderLog(); });
+$("lg-who").addEventListener("change",e=>{ lgWho=e.target.value; lgN=50; renderLog(); });
+$("lg-more").addEventListener("click",()=>{ lgN+=100; renderLog(); });
+
 function watchAdmin(){
   if(admUnsub.length) return; const {fs}=fb;
   const onErr=e=>toast("Admin data: "+(e.code==="permission-denied"?"no permission":e.message),"!","err");
   admUnsub.push(fs.onSnapshot(fs.collection(fb.db,"users"),q=>{ admUsers=q.docs.map(d=>({id:d.id,...d.data()})); renderAdmin(); },onErr));
-  admUnsub.push(fs.onSnapshot(fs.query(fs.collection(fb.db,"logins"),fs.orderBy("at","desc"),fs.limit(300)),q=>{ admLogs=q.docs.map(d=>d.data()); renderAdmin(); },onErr));
+  admUnsub.push(fs.onSnapshot(fs.query(fs.collection(fb.db,"logins"),fs.orderBy("at","desc"),fs.limit(1000)),q=>{ admLogs=q.docs.map(d=>d.data()); renderAdmin(); },onErr));
 }
+const isOnline=u=>{ const s=tsDate(u.lastSeen); return s&&Date.now()-s<6*60*1000; };
 function renderAdmin(){
-  const users=[...admUsers].sort((a,b)=>(a.id===OWNER?-1:b.id===OWNER?1:0)||((a.role==="admin")===(b.role==="admin")?0:a.role==="admin"?-1:1)||(((tsDate(b.lastLogin)||0)-(tsDate(a.lastLogin)||0))));
-  const admins=users.filter(u=>u.role==="admin").length;
+  const lastAct=u=>Math.max(+(tsDate(u.lastSeen)||0),+(tsDate(u.lastLogin)||0));
+  const users=[...admUsers].sort((a,b)=>(a.id===OWNER?-1:b.id===OWNER?1:0)||((a.role==="admin")===(b.role==="admin")?0:a.role==="admin"?-1:1)||(lastAct(b)-lastAct(a)));
+  const admins=users.filter(u=>u.role==="admin").length, online=users.filter(isOnline).length;
   const t0=new Date(); t0.setHours(0,0,0,0); const w0=Date.now()-7*86400e3;
-  const todayLogs=admLogs.filter(l=>(tsDate(l.at)||new Date())>=t0);
-  const active=new Set(admLogs.filter(l=>(tsDate(l.at)||new Date())>=w0).map(l=>l.email));
-  $("a-members").textContent=users.length; $("a-members-s").textContent=(users.length-admins)+" viewer"+(users.length-admins===1?"":"s");
-  $("a-admins").textContent=admins; $("a-today").textContent=todayLogs.length;
-  const tp=new Set(todayLogs.map(l=>l.email)).size; $("a-today-s").textContent=tp+(tp===1?" person":" different people"); $("a-active").textContent=active.size;
+  const visit=l=>["signin","open","old"].includes(evOf(l));
+  const todayLogs=admLogs.filter(l=>visit(l)&&(tsDate(l.at)||new Date())>=t0);
+  const active=new Set(admLogs.filter(l=>visit(l)&&(tsDate(l.at)||new Date())>=w0).map(l=>l.email));
+  $("a-members").textContent=users.length; $("a-members-s").textContent=(users.length-admins)+" viewer"+(users.length-admins===1?"":"s")+" · "+admins+" admin"+(admins===1?"":"s");
+  $("a-online").textContent=online; $("a-online-s").textContent=online?users.filter(isOnline).map(u=>(u.name||u.id).split(" ")[0]).slice(0,3).join(", ")+(online>3?" +"+(online-3):""):"Nobody right now";
+  $("a-today").textContent=todayLogs.length;
+  const tp=new Set(todayLogs.map(l=>l.email)).size; $("a-today-s").textContent=tp+(tp===1?" person":" different people");
+  $("a-active").textContent=active.size;
   $("a-list-t").textContent=users.length+(users.length===1?" person":" people");
   $("a-list").innerHTML=users.length?users.map((u,i)=>{
-    const isOwner=u.id===OWNER, isMe=u.id===me.email, ll=tsDate(u.lastLogin);
+    const isOwner=u.id===OWNER, isMe=u.id===me.email, la=lastAct(u)?new Date(lastAct(u)):null;
     const roleCell=isOwner?'<span class="rolepill owner">Owner</span>':
       `<select data-role="${escH(u.id)}" ${isMe?"disabled title=\"You can't change your own access\"":""}><option value="viewer"${u.role!=="admin"?" selected":""}>Viewer</option><option value="admin"${u.role==="admin"?" selected":""}>Admin</option></select>`;
+    const act=isOnline(u)?'<span class="online"><i></i>Online now</span>':(la?`<span title="${escH(fullTime(la))}">${ago(la)}</span>`:'<span class="muted">Never</span>');
     return `<tr style="animation-delay:${Math.min(i,12)*35}ms"><td><div class="em">${avatarHTML(u.photo,u.name||u.id)}<span>${escH(u.name||u.id.split("@")[0])}${isMe?' <span class="muted">(you)</span>':""}<small>${escH(u.id)}</small></span></div></td>
-      <td>${roleCell}</td><td title="${escH(fullTime(ll))}">${ll?ago(ll):'<span class="muted">Never</span>'}</td><td>${u.loginCount||0}</td>
+      <td>${roleCell}</td><td>${act}</td><td>${u.loginCount||0}</td>
       <td class="muted">${escH(u.addedBy==="owner"?"—":(u.addedBy||"—"))}</td>
-      <td>${isOwner||isMe?"":`<button class="xbtn" data-del="${escH(u.id)}" title="Remove access">✕</button>`}</td></tr>`;
+      <td>${isOwner||isMe?"":`<button class="xbtn" data-del="${escH(u.id)}" title="Remove access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>Remove</button>`}</td></tr>`;
   }).join(""):'<tr><td colspan="6" class="empty">No one yet.</td></tr>';
-  $("a-log-t").textContent=admLogs.length+(admLogs.length>=300?"+":"")+(admLogs.length===1?" sign-in":" sign-ins");
-  $("a-log").innerHTML=admLogs.length?admLogs.slice(0,150).map((l,i)=>{ const d=tsDate(l.at)||new Date();
-    return `<li style="animation-delay:${Math.min(i,12)*30}ms">${avatarHTML(l.photo,l.name||l.email)}<div class="m"><b>${escH(l.name||l.email)}</b><small>${escH(l.email)}${l.device?" · "+escH(l.device):""}</small></div><time title="${escH(fullTime(d))}">${ago(d)}</time></li>`; }).join(""):'<li class="empty">No sign-ins yet.</li>';
+  // person filter options
+  const emails=new Map(); users.forEach(u=>emails.set(u.id,u.name||u.id)); admLogs.forEach(l=>{ if(!emails.has(l.email)) emails.set(l.email,l.name||l.email); });
+  const opts='<option value="">Everyone</option>'+[...emails].sort((a,b)=>a[1].localeCompare(b[1])).map(([e,n])=>`<option value="${escH(e)}"${e===lgWho?" selected":""}>${escH(n)}${n!==e?" · "+escH(e):""}</option>`).join("");
+  if($("lg-who").innerHTML!==opts) $("lg-who").innerHTML=opts;
+  renderLog();
+}
+function renderLog(){
+  const byWho=admLogs.filter(l=>!lgWho||l.email===lgWho);
+  $("lg-type").querySelectorAll("[data-n]").forEach(s=>{ const k=s.dataset.n; const n=k==="all"?byWho.length:byWho.filter(l=>evOf(l)===k||(k==="open"&&evOf(l)==="old")||(k==="lost"&&evOf(l)==="problem")).length; s.textContent=n?n:""; });
+  const rows=byWho.filter(l=>lgType==="all"||evOf(l)===lgType||(lgType==="open"&&evOf(l)==="old")||(lgType==="lost"&&evOf(l)==="problem"));
+  $("a-log-t").textContent=rows.length+(rows.length===1?" event":" events");
+  $("a-log").innerHTML=rows.length?rows.slice(0,lgN).map((l,i)=>{ const d=tsDate(l.at)||new Date(), e=EV[evOf(l)];
+    return `<tr style="animation-delay:${Math.min(i,12)*25}ms"><td class="when">${whenCell(d)}</td>
+      <td><div class="em">${avatarHTML(l.photo,l.name||l.email)}<span>${escH(l.name||l.email.split("@")[0])}<small>${escH(l.email)}</small></span></div></td>
+      <td><span class="ev ${e.c}">${e.l}</span></td><td class="det">${escH(l.detail||(evOf(l)==="old"?"Recorded by the earlier version of the dashboard":""))}</td><td class="muted dev">${escH(l.device||"")}</td></tr>`; }).join("")
+    :'<tr><td colspan="5" class="empty">Nothing here yet.</td></tr>';
+  $("lg-more").hidden=rows.length<=lgN;
 }
 $("addf").addEventListener("submit",async e=>{
   e.preventDefault(); const email=lc($("add-email").value), role=$("add-role").value;
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ toast("Enter a valid email","!","err"); return; }
   if(admUsers.some(u=>u.id===email)){ toast(email+" already has access","!","err"); return; }
   const b=$("add-btn"); b.disabled=true;
-  try{ await fb.fs.setDoc(fb.fs.doc(fb.db,"users",email),{email,role,addedBy:me.email,addedAt:fb.fs.serverTimestamp(),loginCount:0}); $("add-email").value=""; toast(email+" added as "+(role==="admin"?"Admin":"Viewer"),"✓"); }
+  try{ await fb.fs.setDoc(fb.fs.doc(fb.db,"users",email),{email,role,addedBy:me.email,addedAt:fb.fs.serverTimestamp(),loginCount:0}); $("add-email").value=""; toast(email+" added as "+(role==="admin"?"Admin":"Viewer"),"✓"); logEvent("admin","Gave "+email+" "+(role==="admin"?"Admin":"Viewer")+" access"); }
   catch(err){ toast("Couldn't add: "+(err.code==="permission-denied"?"no permission":err.message),"!","err"); }
   finally{ b.disabled=false; }
 });
 $("a-list").addEventListener("change",async e=>{
-  const id=e.target.dataset.role; if(!id) return;
-  try{ await fb.fs.updateDoc(fb.fs.doc(fb.db,"users",id),{role:e.target.value}); toast(id+" is now "+(e.target.value==="admin"?"an Admin":"a Viewer"),"✓"); }
+  const id=e.target.dataset.role; if(!id) return; const r=e.target.value;
+  try{ await fb.fs.updateDoc(fb.fs.doc(fb.db,"users",id),{role:r}); toast(id+" is now "+(r==="admin"?"an Admin":"a Viewer"),"✓"); logEvent("admin","Changed "+id+" to "+(r==="admin"?"Admin":"Viewer")); }
   catch(err){ toast("Couldn't change access","!","err"); renderAdmin(); }
 });
 $("a-list").addEventListener("click",async e=>{
-  const id=e.target.dataset&&e.target.dataset.del; if(!id) return;
+  const btn=e.target.closest("[data-del]"); if(!btn) return; const id=btn.dataset.del;
   if(!confirm("Remove access for "+id+"? They won't be able to open the dashboard.")) return;
-  try{ await fb.fs.deleteDoc(fb.fs.doc(fb.db,"users",id)); toast(id+" removed","✓"); }
+  try{ await fb.fs.deleteDoc(fb.fs.doc(fb.db,"users",id)); toast(id+" removed","✓"); logEvent("admin","Removed access for "+id); }
   catch(err){ toast("Couldn't remove","!","err"); }
 });
 setInterval(()=>{ if(me&&me.role==="admin"&&$("view-admin").classList.contains("show")) renderAdmin(); },60000);
