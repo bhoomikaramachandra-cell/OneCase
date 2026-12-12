@@ -379,7 +379,7 @@
   .tab.adm{display:none} body.is-admin .tab.adm{display:inline-block}
 
   /* ================= admin ================= */
-  .adm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+  .adm-grid{display:block}
   @media (max-width:1000px){.adm-grid{grid-template-columns:minmax(0,1fr)}}
   .addf{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:10px;margin-bottom:6px}
   .addf input,.addf select{appearance:none;-webkit-appearance:none;height:44px;border:1px solid var(--line);background:var(--cream-lt);border-radius:12px;padding:0 14px;font:inherit;font-size:14px;color:var(--ink);min-width:0;transition:border-color .2s,box-shadow .2s}
@@ -562,17 +562,6 @@
           <button class="btn-p" id="add-btn" type="submit">Add person</button>
         </form>
         <p class="hint"><b>Viewer</b> can see the dashboard. <b>Admin</b> can also add or remove people and see the activity log. They sign in with this exact Google email.</p>
-      </div>
-      <div class="card evkey">
-        <div class="ch"><h2>What the log means</h2></div>
-        <ul>
-          <li><span class="ev in">Signed in</span> Logged in with Google, and why (first time on this browser, after signing out, after being logged out on its own).</li>
-          <li><span class="ev open">Opened dashboard</span> Came back while still signed in. No login needed.</li>
-          <li><span class="ev out">Signed out</span> Clicked Sign out.</li>
-          <li><span class="ev lost">Logged out by itself</span> Session ended without Sign out (browser cleared data, etc.). Recorded when they sign in again.</li>
-          <li><span class="ev denied">Blocked: no access</span> Tried with an email that isn't on the list.</li>
-          <li><span class="ev adm">Access changed</span> An admin added, removed or changed someone.</li>
-        </ul>
       </div>
     </div>
     <div class="card">
