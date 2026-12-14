@@ -414,6 +414,9 @@
   .log .m small{color:var(--ink-3);font-size:12px}
   .log time{font-size:12px;color:var(--sage-dk);font-weight:700;white-space:nowrap}
   .empty{color:var(--ink-3);font-size:13px;padding:14px 0}
+  .rowbtns{display:flex;gap:8px;flex-wrap:nowrap}
+  .ibtn{appearance:none;border:1px solid var(--sage-lt);background:var(--sage-xl);color:var(--sage-dk);height:32px;padding:0 12px;border-radius:9px;cursor:pointer;font:inherit;font-size:12px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:all .2s}
+  .ibtn svg{width:14px;height:14px} .ibtn:hover{background:var(--sage-dk);color:#fff;border-color:var(--sage-dk)} .ibtn:disabled{opacity:.6;cursor:wait}
   .grid.g-bc{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
   .grid.g-bc .card:first-child .hb{grid-template-columns:22px minmax(110px,44%) minmax(0,1fr) auto}
   .grid.g-bc .card:last-child .hb{grid-template-columns:22px minmax(160px,56%) minmax(0,1fr) auto}
@@ -633,7 +636,7 @@
     </div>
     <div class="card">
       <div class="ch"><h2>People with access</h2><span class="tot" id="a-list-t">…</span></div>
-      <div class="tscroll"><table class="mt"><thead><tr><th>Person</th><th>Access</th><th>Last active</th><th>Visits</th><th>Added by</th><th>Remove</th></tr></thead><tbody id="a-list"><tr><td colspan="6"><div class="sk"></div><div class="sk"></div></td></tr></tbody></table></div>
+      <div class="tscroll"><table class="mt"><thead><tr><th>Person</th><th>Access</th><th>Last active</th><th>Visits</th><th>Added by</th><th>Actions</th></tr></thead><tbody id="a-list"><tr><td colspan="6"><div class="sk"></div><div class="sk"></div></td></tr></tbody></table></div>
     </div>
     <div class="card">
       <div class="ch"><h2>Activity log</h2><span class="tot" id="a-log-t">…</span></div>
@@ -665,6 +668,8 @@ const FIREBASE_CONFIG = {
 };
 // The main admin (owner). Can never be removed. Must match the email in firestore.rules.
 const OWNER_EMAIL = "bhoomika.ramachandra@dbmci.one";
+// Invite emails: paste the Google Apps Script web app URL here. Left empty, adding a person opens an email draft instead.
+const INVITE_URL = "https://script.google.com/macros/s/AKfycbxGcn0IQREK6GOolWyhvvnVchmPgvEDtv-VKCuINEFnNIEkdMlr0HbHGE41JBJB1pE2/exec";
 /* Waitlist only: rows whose "Referred by" or college looks like a test are left out.
    (Organiser Onboarding shows every row.) */
 const WAITLIST_TEST_RE = /\b(demo|test\w*|dummy|sample)\b|^r\d+$/i;
@@ -1477,6 +1482,23 @@ function beat(){ if(me&&fb&&document.visibilityState==="visible") fb.fs.updateDo
 setInterval(beat,4*60*1000);
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") beat(); });
 
+/* ================= invite emails ================= */
+const DASH_URL=location.origin+location.pathname;
+function inviteText(to,role){
+  const r=role==="admin"?"Admin":"Viewer";
+  return {subject:"You now have access to the OneCase Dashboard",
+    body:`Hi,\n\nYou've been given ${r} access to the OneCase Dashboard${me&&me.name?" by "+me.name:""}.\n\nOpen it here: ${DASH_URL}\n\nClick "Continue with Google" and sign in with this email: ${to}\nTip: open the link in Chrome or Safari (not inside Slack) so you stay signed in.\n\nThanks`};
+}
+async function sendInvite(to,role){
+  if(!INVITE_URL){ const t=inviteText(to,role); window.open("mailto:"+encodeURIComponent(to)+"?subject="+encodeURIComponent(t.subject)+"&body="+encodeURIComponent(t.body),"_self"); return "draft"; }
+  const idToken=await fb.a.currentUser.getIdToken();
+  const res=await fetch(INVITE_URL,{method:"POST",body:JSON.stringify({idToken,to,role,by:me&&me.name||""})});
+  let j={}; try{ j=await res.json(); }catch(e){ throw new Error("no reply from the email script"); }
+  if(!j.ok) throw new Error(j.error||"failed");
+  logEvent("admin","Sent invite email to "+to);
+  return "sent";
+}
+
 /* ================= admin page ================= */
 let admUsers=[], admLogs=[], lgType="all", lgWho="", lgN=50;
 const tsDate=t=>t&&t.toDate?t.toDate():null;
@@ -1534,7 +1556,7 @@ function renderAdmin(){
     return `<tr style="animation-delay:${Math.min(i,12)*35}ms"><td><div class="em">${avatarHTML(u.photo,u.name||u.id)}<span>${escH(u.name||u.id.split("@")[0])}${isMe?' <span class="muted">(you)</span>':""}<small>${escH(u.id)}</small></span></div></td>
       <td>${roleCell}</td><td>${act}</td><td>${u.loginCount||0}</td>
       <td class="muted">${escH(u.addedBy==="owner"?"—":(u.addedBy||"—"))}</td>
-      <td>${isOwner||isMe?"":`<button class="xbtn" data-del="${escH(u.id)}" title="Remove access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>Remove</button>`}</td></tr>`;
+      <td>${isOwner||isMe?"":`<div class="rowbtns"><button class="ibtn" data-inv="${escH(u.id)}" data-r="${u.role==="admin"?"admin":"viewer"}" title="Email ${escH(u.id)} the dashboard link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Invite</button><button class="xbtn" data-del="${escH(u.id)}" title="Remove access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>Remove</button></div>`}</td></tr>`;
   }).join(""):'<tr><td colspan="6" class="empty">No one yet.</td></tr>';
   // person filter options
   const emails=new Map(); users.forEach(u=>emails.set(u.id,u.name||u.id)); admLogs.forEach(l=>{ if(!emails.has(l.email)) emails.set(l.email,l.name||l.email); });
@@ -1559,7 +1581,8 @@ $("addf").addEventListener("submit",async e=>{
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ toast("Enter a valid email","!","err"); return; }
   if(admUsers.some(u=>u.id===email)){ toast(email+" already has access","!","err"); return; }
   const b=$("add-btn"); b.disabled=true;
-  try{ await fb.fs.setDoc(fb.fs.doc(fb.db,"users",email),{email,role,addedBy:me.email,addedAt:fb.fs.serverTimestamp(),loginCount:0}); $("add-email").value=""; toast(email+" added as "+(role==="admin"?"Admin":"Viewer"),"✓"); logEvent("admin","Gave "+email+" "+(role==="admin"?"Admin":"Viewer")+" access"); }
+  try{ await fb.fs.setDoc(fb.fs.doc(fb.db,"users",email),{email,role,addedBy:me.email,addedAt:fb.fs.serverTimestamp(),loginCount:0}); $("add-email").value=""; toast(email+" added as "+(role==="admin"?"Admin":"Viewer"),"✓"); logEvent("admin","Gave "+email+" "+(role==="admin"?"Admin":"Viewer")+" access");
+    sendInvite(email,role).then(r=>toast(r==="sent"?"Invite email sent to "+email:"Email draft opened for "+email,"✉")).catch(err=>toast("Added, but the invite email didn't send ("+err.message+"). Use Invite to try again.","!","err")); }
   catch(err){ toast("Couldn't add: "+(err.code==="permission-denied"?"no permission":err.message),"!","err"); }
   finally{ b.disabled=false; }
 });
@@ -1569,6 +1592,8 @@ $("a-list").addEventListener("change",async e=>{
   catch(err){ toast("Couldn't change access","!","err"); renderAdmin(); }
 });
 $("a-list").addEventListener("click",async e=>{
+  const inv=e.target.closest("[data-inv]");
+  if(inv){ inv.disabled=true; try{ const r=await sendInvite(inv.dataset.inv,inv.dataset.r); toast(r==="sent"?"Invite email sent to "+inv.dataset.inv:"Email draft opened for "+inv.dataset.inv,"✉"); }catch(err){ toast("Email didn't send: "+err.message,"!","err"); } finally{ inv.disabled=false; } return; }
   const btn=e.target.closest("[data-del]"); if(!btn) return; const id=btn.dataset.del;
   if(!confirm("Remove access for "+id+"? They won't be able to open the dashboard.")) return;
   try{ await fb.fs.deleteDoc(fb.fs.doc(fb.db,"users",id)); toast(id+" removed","✓"); logEvent("admin","Removed access for "+id); }
