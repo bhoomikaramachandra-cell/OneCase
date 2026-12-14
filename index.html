@@ -104,11 +104,11 @@
   .reveal.in{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
 
   /* hbars */
-  .hb{display:grid;grid-template-columns:22px minmax(80px,36%) minmax(0,1fr) auto;align-items:center;gap:9px 10px}
+  .hb{display:grid;grid-template-columns:22px minmax(120px,48%) minmax(0,1fr) auto;align-items:center;gap:9px 10px}
   .hb .r{font-size:11px;font-weight:800;color:var(--ink-3);text-align:center}
   .hb .r.top{color:#fff;background:var(--burg);border-radius:6px;padding:1px 0}
   .hb .r.top.t2{background:var(--burg-md)} .hb .r.top.t3{background:var(--burg-lt)}
-  .hb .k{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2);font-weight:500}
+  .hb .k{font-size:13px;white-space:normal;overflow-wrap:anywhere;line-height:1.3;color:var(--ink-2);font-weight:500}
   .hb .t{position:relative;height:12px;background:var(--sage-xl);border-radius:6px;overflow:hidden}
   .hb .f{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--burg-md),var(--burg));transition:width 1.1s var(--ease)}
   .hb .f.sage{background:linear-gradient(90deg,var(--sage-lt),var(--sage-dk))}
@@ -414,6 +414,27 @@
   .log .m small{color:var(--ink-3);font-size:12px}
   .log time{font-size:12px;color:var(--sage-dk);font-weight:700;white-space:nowrap}
   .empty{color:var(--ink-3);font-size:13px;padding:14px 0}
+  .mt th.num,.mt td.num{text-align:right}
+  .mt td.rk{color:var(--ink-3);font-weight:800;width:36px}
+  .mt .cn{font-weight:700;color:var(--ink);white-space:normal;min-width:220px;line-height:1.35}
+  .mt th[data-s]{cursor:pointer;user-select:none} .mt th[data-s]:hover{color:var(--burg)}
+  .mt th[data-s].on{color:var(--burg)} .mt th[data-s].on::after{content:" ↕";font-size:10px}
+  .mt tr.tot td{font-weight:800;border-top:2px solid var(--line);background:var(--cream-lt)}
+  .bcell{display:flex;align-items:center;gap:10px;min-width:140px}
+  .bcell .big{font-size:15px;font-weight:800;color:var(--burg-dk);min-width:28px;text-align:right}
+  .mini{flex:1;height:8px;background:var(--sage-xl);border-radius:4px;overflow:hidden}
+  .mini i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--burg-md),var(--burg))}
+  .stt{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .stt.both{background:var(--burg);color:var(--cream)} .stt.org{background:#F6E3E6;color:var(--burg)} .stt.wl{background:var(--sage-xl);color:var(--sage-dk)} .stt.none{background:#F3EFE8;color:var(--ink-3)}
+  .tbar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin:4px 0 10px;background:#F3EFE8}
+  .tbar i,.tlegend i{display:block}
+  .s-both{background:var(--burg)} .s-org{background:var(--burg-lt)} .s-wl{background:var(--sage)} .s-none{background:#E5DED2}
+  .tlegend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink-2);margin-bottom:12px}
+  .tlegend span{display:inline-flex;align-items:center;gap:6px} .tlegend i{width:10px;height:10px;border-radius:3px}
+  #t-f .n,.seg .n{font-size:10px;opacity:.7;margin-left:3px}
+  .ch .seg{flex-wrap:wrap}
+  .tbl-scroll{max-height:520px;overflow:auto}
+
   .ev{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap}
   .ev::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
   .ev.in{background:#E3EFE5;color:#2F6B45} .ev.open{background:var(--sage-xl);color:var(--sage-dk)} .ev.out{background:var(--cream);color:#7A5B3A}
@@ -478,6 +499,8 @@
     <span class="tab-ind" id="tab-ind"></span>
     <button class="tab" role="tab" data-view="waitlist" aria-selected="true">Waitlist</button>
     <button class="tab" role="tab" data-view="committee" aria-selected="false">Organiser Onboarding</button>
+    <button class="tab" role="tab" data-view="top50" aria-selected="false">Top 50</button>
+    <button class="tab" role="tab" data-view="bde" aria-selected="false">BDEs</button>
     <button class="tab adm" role="tab" data-view="admin" aria-selected="false">Admin</button>
   </div>
   <div class="live">
@@ -543,6 +566,39 @@
       <div class="card reveal"><div class="ch"><h2>By year of admission</h2><span class="tot" id="c-adm-t">…</span></div><div id="c-adm"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
     </div>
     <div class="card reveal"><div class="ch"><h2>Colleges by state</h2><span class="tot" id="c-st-t">…</span></div><div class="geo"><div class="map" id="c-map"><div class="sk tall"></div></div><div id="c-st"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div></div>
+    <div class="card reveal"><div class="ch"><h2>Onboarded colleges</h2><span class="tot" id="c-list-t">…</span></div><div class="tscroll tbl-scroll"><table class="mt"><thead><tr><th>#</th><th>College</th><th>State</th><th>BDE</th><th class="num">Co-organisers</th><th>Top 50</th><th>Onboarded</th></tr></thead><tbody id="c-list"><tr><td colspan="7"><div class="sk"></div></td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="view" id="view-top50">
+    <div class="head"><div><h1>Top 50 colleges</h1></div><div class="headnote">NIRF 2025 Medical ranking · all data, filters not applied</div></div>
+    <div>
+      <div class="kpis">
+        <div class="kpi hero-k"><div class="l"><b></b>Top 50 colleges reached</div><div class="v" id="t-reached">0</div><div class="s" id="t-reached-s"></div></div>
+        <div class="kpi"><div class="l"><b></b>Organisers onboarded</div><div class="v" id="t-org">0</div><div class="s" id="t-org-s"></div></div>
+        <div class="kpi"><div class="l"><b></b>On the waitlist</div><div class="v" id="t-wl">0</div><div class="s" id="t-wl-s"></div></div>
+        <div class="kpi"><div class="l"><b></b>Not reached yet</div><div class="v" id="t-none">0</div><div class="s" id="t-none-s"></div></div>
+      </div>
+      <div class="card">
+        <div class="ch"><h2>All 50 colleges</h2><div class="seg" id="t-f"><button data-f="all" aria-pressed="true">All <span class="n"></span></button><button data-f="reached" aria-pressed="false">Reached <span class="n"></span></button><button data-f="org" aria-pressed="false">Organisers <span class="n"></span></button><button data-f="wl" aria-pressed="false">Waitlist only <span class="n"></span></button><button data-f="none" aria-pressed="false">Not reached <span class="n"></span></button></div></div>
+        <div class="tbar" id="t-bar"></div>
+        <div class="tlegend"><span><i class="s-both"></i>Organisers + waitlist</span><span><i class="s-org"></i>Organisers only</span><span><i class="s-wl"></i>Waitlist only</span><span><i class="s-none"></i>Not reached</span></div>
+        <div class="tscroll"><table class="mt t50"><thead><tr><th>Rank</th><th>College</th><th>Status</th><th class="num">Waitlist</th><th class="num">Organisers</th><th class="num">Co-organisers</th><th>BDE</th></tr></thead><tbody id="t-list"><tr><td colspan="7"><div class="sk"></div><div class="sk"></div></td></tr></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-bde">
+    <div class="head"><div><h1>BDEs</h1></div><div class="headnote">Every BDE at a glance · all data, filters not applied</div></div>
+    <div class="kpis">
+      <div class="kpi hero-k"><div class="l"><b></b>BDEs</div><div class="v" id="b-n">0</div><div class="s" id="b-n-s"></div></div>
+      <div class="kpi"><div class="l"><b></b>Colleges by BDEs</div><div class="v" id="b-cols">0</div><div class="s">Waitlist + organiser, each counted once</div></div>
+      <div class="kpi"><div class="l"><b></b>Organiser colleges</div><div class="v" id="b-oc">0</div><div class="s">Onboarded by a BDE</div></div>
+      <div class="kpi"><div class="l"><b></b>Waitlist via BDE</div><div class="v" id="b-w">0</div><div class="s" id="b-w-s"></div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><h2>BDE scoreboard</h2><span class="tot">Click a column to sort</span></div>
+      <div class="tscroll"><table class="mt" id="b-table"><thead><tr><th>#</th><th data-s="name">BDE</th><th data-s="cols">Total colleges</th><th class="num" data-s="wcN">Waitlist colleges</th><th class="num" data-s="ocN">Organiser colleges</th><th class="num" data-s="w">Waitlist people</th><th class="num" data-s="co">Co-organisers</th><th class="num" data-s="topN">Top 50</th><th data-s="last">Last entry</th></tr></thead><tbody id="b-list"><tr><td colspan="9"><div class="sk"></div><div class="sk"></div></td></tr></tbody></table></div>
+    </div>
   </section>
 
   <section class="view" id="view-admin">
@@ -975,7 +1031,7 @@ function parseWaitlist({head,data}){
   let rows=data.map(r=>({bde:norm(r[iRef]), college:norm(r[iCol]), state:norm(r[iSt]), at:iAt>=0?parseDate(r[iAt]):null, year:norm(r[iYr]), adm:iAd>=0?norm(r[iAd]):""}));
   const before=rows.length; rows=rows.filter(r=>!WAITLIST_TEST_RE.test(r.bde)&&!WAITLIST_TEST_RE.test(r.college)); hiddenW=before-rows.length;
   newToast("waitlist",rows.length,"new waitlist entr","y","ies");
-  RAW.w=rows; syncFilterBar("w"); renderWaitlist();
+  RAW.w=rows; syncFilterBar("w"); renderWaitlist(); renderExtras();
 }
 function renderWaitlist(){
   const rows=filterRows("w"), all=RAW.w||[];
@@ -1012,7 +1068,7 @@ function parseCommittee({head,data}){
     return {college:norm(r[iCol]), state:norm(r[iSt]), bde:norm(r[iRef]), at:iAt>=0?parseDate(r[iAt]):null, year:norm(r[iYr]), adm:iAd>=0?norm(r[iAd]):"", co};
   }).filter(r=>r.college||r.co.length||r.bde);
   newToast("committee",distinct(rows,r=>key(r.college)),"new college","","s"," onboarded");
-  RAW.c=rows; syncFilterBar("c"); renderCommittee();
+  RAW.c=rows; syncFilterBar("c"); renderCommittee(); renderExtras();
 }
 function renderCommittee(){
   const rows=filterRows("c");
@@ -1045,7 +1101,116 @@ function renderCommittee(){
   donut("c-yr",countBy(colleges,r=>r.year),n,"colleges"); $("c-yr-t").textContent=pl(n,"college");
   const ad=countBy(colleges,r=>r.adm).sort((a,b)=>(b.name===BLANK)-(a.name===BLANK)||String(b.name).localeCompare(String(a.name)));
   hbars("c-adm",ad,n,{sage:true,noRank:true,onPick:v=>pick("c","adm",v),sel:F.c.adm}); $("c-adm-t").textContent=pl(ad.filter(x=>x.name!==BLANK).length,"batch").replace("batchs","batches");
+  renderOrgTable(colleges);
 }
+
+/* ================= Top 50 (NIRF) + BDE scoreboard ================= */
+const TOP50_LIST = [{"rank": 1, "name": "All India Institute of Medical Sciences, Delhi", "city": "New Delhi", "state": "Delhi", "alias": ["aiims delhi", "aiims new delhi", "=aiims", "aiims nd"]}, {"rank": 2, "name": "Post Graduate Institute of Medical Education and Research", "city": "Chandigarh", "state": "Chandigarh", "alias": ["pgimer chandigarh", "pgi chandigarh", "=pgimer", "=pgi", "pgimer pgi chandigarh"]}, {"rank": 3, "name": "Christian Medical College", "city": "Vellore", "state": "Tamil Nadu", "alias": ["cmc vellore", "christian medical college vellore"]}, {"rank": 4, "name": "Jawaharlal Institute of Post Graduate Medical Education & Research", "city": "Puducherry", "state": "Pondicherry", "alias": ["jipmer"]}, {"rank": 5, "name": "Sanjay Gandhi Postgraduate Institute of Medical Sciences", "city": "Lucknow", "state": "Uttar Pradesh", "alias": ["sgpgi", "sgpgims", "sanjay gandhi"]}, {"rank": 6, "name": "Banaras Hindu University", "city": "Varanasi", "state": "Uttar Pradesh", "alias": ["bhu", "banaras hindu", "ims bhu", "institute of medical sciences varanasi"]}, {"rank": 7, "name": "National Institute of Mental Health & Neuro Sciences, Bangalore", "city": "Bengaluru", "state": "Karnataka", "alias": ["nimhans"]}, {"rank": 8, "name": "King George's Medical University", "city": "Lucknow", "state": "Uttar Pradesh", "alias": ["kgmu", "king george", "king georges", "kgmc"]}, {"rank": 9, "name": "Amrita Vishwa Vidyapeetham", "city": "Coimbatore", "state": "Tamil Nadu", "alias": ["amrita"]}, {"rank": 10, "name": "Kasturba Medical College, Manipal", "city": "Manipal", "state": "Karnataka", "alias": ["kmc manipal", "kasturba medical college manipal", "manipal academy", "=kmc", "=kasturba medical college"]}, {"rank": 11, "name": "Saveetha Institute of Medical and Technical Sciences", "city": "Chennai", "state": "Tamil Nadu", "alias": ["saveetha"]}, {"rank": 12, "name": "Dr. D. Y. Patil Vidyapeeth", "city": "Pune", "state": "Maharashtra", "alias": ["dy patil pune", "dy patil pimpri", "dy patil vidyapeeth", "dy patil medical college pune", "dpu pune"]}, {"rank": 13, "name": "All India Institute of Medical Sciences Rishikesh", "city": "Rishikesh", "state": "Uttarakhand", "alias": ["aiims rishikesh"]}, {"rank": 14, "name": "All India Institute of Medical Sciences Bhubaneswar", "city": "Khordha", "state": "Odisha", "alias": ["aiims bhubaneswar"]}, {"rank": 15, "name": "Siksha 'O' Anusandhan", "city": "Bhubaneswar", "state": "Odisha", "alias": ["siksha o anusandhan", "soa", "ims and sum", "ims sum", "sum hospital"]}, {"rank": 16, "name": "Madras Medical College & Government General Hospital, Chennai", "city": "Chennai", "state": "Tamil Nadu", "alias": ["madras medical college", "mmc chennai", "rajiv gandhi government general hospital"]}, {"rank": 17, "name": "Sree Chitra Tirunal Institute for Medical Sciences and Technology, Thiruvananthapuram", "city": "Thiruvananthapuram", "state": "Kerala", "alias": ["sree chitra", "sctimst", "sri chitra"]}, {"rank": 18, "name": "S.R.M. Institute of Science and Technology", "city": "Chennai", "state": "Tamil Nadu", "alias": ["srm"]}, {"rank": 19, "name": "All India Institute of Medical Sciences Jodhpur", "city": "Jodhpur", "state": "Rajasthan", "alias": ["aiims jodhpur"]}, {"rank": 20, "name": "Datta Meghe Institute of Higher Education and Research", "city": "Wardha", "state": "Maharashtra", "alias": ["datta meghe", "dmihe", "dmiher", "sawangi", "jnmc wardha", "jawaharlal nehru medical college wardha"]}, {"rank": 21, "name": "Sri Ramachandra Institute of Higher Education and Research", "city": "Chennai", "state": "Tamil Nadu", "alias": ["sri ramachandra", "ramachandra"]}, {"rank": 22, "name": "Vardhman Mahavir Medical College & Safdarjung Hospital", "city": "New Delhi", "state": "Delhi", "alias": ["vmmc", "safdarjung", "vardhman mahavir"]}, {"rank": 23, "name": "Institute of Post Graduate Medical Education & Research", "city": "Kolkata", "state": "West Bengal", "alias": ["ipgmer", "sskm", "seth sukhlal karnani"]}, {"rank": 24, "name": "Kalinga Institute of Industrial Technology", "city": "Bhubaneswar", "state": "Odisha", "alias": ["kiit", "kims bhubaneswar", "kalinga institute"]}, {"rank": 25, "name": "All India Institute of Medical Sciences Bhopal", "city": "Bhopal", "state": "Madhya Pradesh", "alias": ["aiims bhopal"]}, {"rank": 26, "name": "Maulana Azad Medical College", "city": "Delhi", "state": "Delhi", "alias": ["mamc", "maulana azad"]}, {"rank": 27, "name": "All India Institute of Medical Sciences Patna", "city": "Patna", "state": "Bihar", "alias": ["aiims patna"]}, {"rank": 28, "name": "Institute of Liver and Biliary Sciences", "city": "New Delhi", "state": "Delhi", "alias": ["ilbs", "liver and biliary"]}, {"rank": 29, "name": "Aligarh Muslim University", "city": "Aligarh", "state": "Uttar Pradesh", "alias": ["amu", "aligarh muslim", "jnmc aligarh", "jawaharlal nehru medical college aligarh", "jn medical college aligarh"]}, {"rank": 30, "name": "St. John's Medical College", "city": "Bengaluru", "state": "Karnataka", "alias": ["st johns", "st john"]}, {"rank": 31, "name": "All India Institute of Medical Sciences Raipur", "city": "Raipur", "state": "Chhattisgarh", "alias": ["aiims raipur"]}, {"rank": 32, "name": "Lady Hardinge Medical College", "city": "New Delhi", "state": "Delhi", "alias": ["lady hardinge", "lhmc"]}, {"rank": 33, "name": "Maharishi Markandeshwar", "city": "Ambala", "state": "Haryana", "alias": ["maharishi markandeshwar", "mmimsr", "mmu mullana", "mm medical college", "mmu ambala"]}, {"rank": 34, "name": "Govt. Medical College & Hospital", "city": "Chandigarh", "state": "Chandigarh", "alias": ["gmch chandigarh", "gmch 32", "gmch sector 32", "government medical college chandigarh", "government medical college and hospital chandigarh", "government medical college sector 32"]}, {"rank": 35, "name": "Kasturba Medical College, Mangalore", "city": "Mangaluru", "state": "Karnataka", "alias": ["kmc mangaluru", "kasturba medical college mangaluru", "kmc mangalore"]}, {"rank": 36, "name": "Dayanand Medical College", "city": "Ludhiana", "state": "Punjab", "alias": ["dmc ludhiana", "dayanand medical college", "dmch ludhiana", "dmc and h"]}, {"rank": 37, "name": "JSS Medical College, Mysore", "city": "Mysuru", "state": "Karnataka", "alias": ["jss medical", "jss mysuru", "jss academy", "=jss"]}, {"rank": 38, "name": "University College of Medical Sciences", "city": "Delhi", "state": "Delhi", "alias": ["ucms", "university college of medical sciences"]}, {"rank": 39, "name": "Sawai Man Singh Medical College", "city": "Jaipur", "state": "Rajasthan", "alias": ["sms medical", "sms jaipur", "sawai man singh", "sms mc"]}, {"rank": 40, "name": "Jamia Hamdard", "city": "New Delhi", "state": "Delhi", "alias": ["hamdard", "himsr"]}, {"rank": 41, "name": "Medical College", "city": "Kolkata", "state": "West Bengal", "alias": ["=medical college kolkata", "=medical college and hospital kolkata", "=calcutta medical college", "=calcutta medical college and hospital", "cmc kolkata", "=kolkata medical college", "=medical college calcutta"]}, {"rank": 42, "name": "Mahatma Gandhi Medical College and Research Institute", "city": "Puducherry", "state": "Pondicherry", "alias": ["mgmcri", "mahatma gandhi medical college and research institute", "mahatma gandhi medical college puducherry"]}, {"rank": 43, "name": "PSG Institute of Medical Sciences and Research", "city": "Coimbatore", "state": "Tamil Nadu", "alias": ["psg"]}, {"rank": 44, "name": "Gujarat Cancer & Research Institute", "city": "Ahmadabad", "state": "Gujarat", "alias": ["gcri", "gujarat cancer"]}, {"rank": 45, "name": "B. J. Medical College", "city": "Ahmadabad", "state": "Gujarat", "alias": ["bj medical college ahmedabad", "bjmc ahmedabad", "bj medical ahmedabad", "bjmc civil ahmedabad"]}, {"rank": 46, "name": "Jawaharlal Nehru Medical College", "city": "Belagavi", "state": "Karnataka", "alias": ["jnmc belagavi", "jawaharlal nehru medical college belagavi", "kle"]}, {"rank": 47, "name": "Christian Medical College, Brown Road, Ludhiana", "city": "Ludhiana", "state": "Punjab", "alias": ["cmc ludhiana", "christian medical college ludhiana", "cmch ludhiana"]}, {"rank": 48, "name": "Osmania Medical College", "city": "Hyderabad", "state": "Telangana", "alias": ["osmania"]}, {"rank": 49, "name": "Chettinad Academy of Research and Education", "city": "Kelambakkam, Chengalpattu District", "state": "Tamil Nadu", "alias": ["chettinad"]}, {"rank": 50, "name": "M. S. Ramaiah Medical College", "city": "Bengaluru", "state": "Karnataka", "alias": ["ramaiah", "msrmc", "msrmh"]}];
+
+const STOP=new Set("of and the for in at to be a an institute institution institutes college colleges medical medicine sciences science research education educational university univ hospital hospitals government post graduate postgraduate pg centre center academy deemed health school studies new trust society foundation private limited ltd campus city district technology higher".split(" "));
+const SYN={bangalore:"bengaluru",mysore:"mysuru",mangalore:"mangaluru",belgaum:"belagavi",ahmadabad:"ahmedabad",pondicherry:"puducherry",pondy:"puducherry",trivandrum:"thiruvananthapuram",calcutta:"kolkata",banaras:"varanasi",benaras:"varanasi",benares:"varanasi",bombay:"mumbai",gurgaon:"gurugram",khordha:"bhubaneswar",govt:"government",gov:"government"};
+function nrm(s){
+  let t=(s||"").toLowerCase().replace(/&/g," and ").replace(/[’'`.]/g,"").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean).map(w=>SYN[w]||w);
+  // "d y patil" -> "dy patil", "s r m" -> "srm"
+  const o=[]; let run="";
+  t.forEach(w=>{ if(w.length===1&&/[a-z]/.test(w)) run+=w; else { if(run){ o.push(run); run=""; } o.push(w); } }); if(run) o.push(run);
+  return " "+o.join(" ")+" ";
+}
+const toks=s=>nrm(s).trim().split(" ").filter(Boolean);
+const sigToks=s=>toks(s).filter(t=>t.length>=3&&!STOP.has(t));
+function mkTop(r){
+  const parts=r.name.split(","), base=parts[0], place=parts.slice(1).join(" ")+" "+(r.city||"");
+  return {...r, sig:sigToks(base), place:sigToks(place), alias:(r.alias||[]).map(a=>a[0]==="="?{x:true,a:nrm(a.slice(1)).trim()}:{x:false,a:nrm(a).trim()}).filter(o=>o.a)};
+}
+// how well a college name typed in the form matches one top-50 college (0 = no match)
+function matchScore(top,college){
+  const n=nrm(college), nt=n.trim(), t=new Set(nt.split(" "));
+  for(const o of top.alias){ if(o.x?nt===o.a:n.includes(" "+o.a+" ")) return 100; }
+  // the same words in any order, e.g. "Government Medical College, Sector 32, Chandigarh"
+  for(const o of top.alias){ if(!o.x&&o.a.includes(" ")&&o.a.split(" ").every(w=>t.has(w))) return 95; }
+  if(top.sig.length&&top.sig.every(x=>t.has(x))){
+    const placeOk=!top.place.length||top.place.some(c=>t.has(c))||top.sig.some(x=>top.place.includes(x));
+    if(placeOk) return 60+top.sig.length;
+  }
+  return 0;
+}
+const T50={list:TOP50_LIST.map(mkTop), f:"all"};
+const topCache=new Map();
+function topOf(college){
+  if(!T50.list||!college) return null; const k=key(college);
+  if(topCache.has(k)) return topCache.get(k);
+  let best=null,bs=0; T50.list.forEach(t=>{ const s=matchScore(t,college); if(s>bs){bs=s;best=t;} });
+  topCache.set(k,best); return best;
+}
+function renderTop50(){
+  if(!RAW.w||!RAW.c) return;
+  topCache.clear();
+  const W=RAW.w, C=RAW.c, rows=T50.list.map(t=>({t,w:0,wc:new Set(),c:new Map(),bde:new Set()}));
+  const idx=new Map(rows.map(r=>[r.t,r]));
+  W.forEach(r=>{ const t=topOf(r.college); if(!t) return; const x=idx.get(t); x.w++; x.wc.add(r.college); if(r.bde) x.bde.add(r.bde); });
+  C.forEach(r=>{ const t=topOf(r.college); if(!t) return; const x=idx.get(t); const k=key(r.college); const p=x.c.get(k)||{name:r.college,co:new Set()}; r.co.forEach(c=>p.co.add(key(c))); x.c.set(k,p); if(r.bde) x.bde.add(r.bde); });
+  rows.forEach(r=>{ r.org=r.c.size>0; r.coN=[...r.c.values()].reduce((s,p)=>s+p.co.size,0); r.st=r.org&&r.w?"both":r.org?"org":r.w?"wl":"none"; });
+  const N=rows.length, reached=rows.filter(r=>r.st!=="none").length, orgN=rows.filter(r=>r.org).length, wlN=rows.filter(r=>r.w).length;
+  const wlPeople=rows.reduce((s,r)=>s+r.w,0);
+  $("t-reached").textContent=reached; $("t-reached-s").textContent="of "+N+" · "+pct(reached,N);
+  $("t-org").textContent=orgN; $("t-org-s").textContent="of "+N+" · "+pct(orgN,N);
+  $("t-wl").textContent=wlN; $("t-wl-s").textContent=fmt(wlPeople)+" people · "+pct(wlPeople,W.length)+" of the waitlist";
+  $("t-none").textContent=N-reached; $("t-none-s").textContent=pct(N-reached,N)+" still to reach";
+  $("t-bar").innerHTML=["both","org","wl","none"].map(k=>{ const n=rows.filter(r=>r.st===k).length; return n?`<i class="s-${k}" style="flex:${n}" title="${n}"></i>`:""; }).join("");
+  const f=T50.f||"all";
+  const show=rows.filter(r=>f==="all"||(f==="reached"&&r.st!=="none")||(f==="none"&&r.st==="none")||(f==="org"&&r.org)||(f==="wl"&&r.w&&!r.org));
+  document.querySelectorAll("#t-f button").forEach(b=>{ const k=b.dataset.f; b.querySelector(".n").textContent=k==="all"?N:k==="reached"?reached:k==="none"?N-reached:k==="org"?orgN:rows.filter(r=>r.w&&!r.org).length; });
+  const ST={both:["Organisers + waitlist","both"],org:["Organisers onboarded","org"],wl:["Waitlist only","wl"],none:["Not reached yet","none"]};
+  $("t-list").innerHTML=show.length?show.map((r,i)=>`<tr style="animation-delay:${Math.min(i,15)*25}ms">
+    <td class="rk">${r.t.rank}</td>
+    <td><div class="cn">${escH(r.t.name)}</div><small class="muted">${escH([r.t.city,r.t.state].filter(Boolean).join(", "))}${r.wc.size||r.c.size?` · matched as: ${escH([...new Set([...r.wc,...[...r.c.values()].map(p=>p.name)])].slice(0,3).join(" / "))}`:""}</small></td>
+    <td><span class="stt ${ST[r.st][1]}">${ST[r.st][0]}</span></td>
+    <td class="num">${r.w?fmt(r.w):'<span class="muted">0</span>'}</td>
+    <td class="num">${r.org?"✓":'<span class="muted">—</span>'}</td>
+    <td class="num">${r.coN?r.coN:'<span class="muted">—</span>'}</td>
+    <td class="muted">${escH([...r.bde].join(", "))||"—"}</td></tr>`).join(""):'<tr><td colspan="7" class="empty">None in this group.</td></tr>';
+}
+document.addEventListener("click",e=>{ const b=e.target.closest("#t-f button"); if(!b) return; T50.f=b.dataset.f; document.querySelectorAll("#t-f button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); renderTop50(); });
+
+const BDE={sort:"cols",dir:-1};
+function renderBDE(){
+  if(!RAW.w||!RAW.c) return;
+  const m=new Map(); const get=n=>{ const k=key(n); if(!m.has(k)) m.set(k,{name:n,w:0,wc:new Set(),oc:new Set(),co:0,top:new Set(),last:null}); return m.get(k); };
+  const seen=d=>d;
+  RAW.w.forEach(r=>{ if(!r.bde) return; const b=get(r.bde); b.w++; if(r.college) b.wc.add(key(r.college)); const t=topOf(r.college); if(t) b.top.add(t.rank); if(r.at&&(!b.last||r.at>b.last)) b.last=r.at; });
+  const orgSeen=new Map();
+  RAW.c.forEach(r=>{ if(!r.bde) return; const b=get(r.bde); const k=key(r.college); if(!k) return;
+    const ok=r.bde.toLowerCase()+"|"+k; const prevCo=orgSeen.get(ok)||new Set(); r.co.forEach(c=>prevCo.add(key(c))); orgSeen.set(ok,prevCo);
+    b.oc.add(k); const t=topOf(r.college); if(t) b.top.add(t.rank); if(r.at&&(!b.last||r.at>b.last)) b.last=r.at; });
+  orgSeen.forEach((s,ok)=>{ const b=m.get(ok.split("|")[0]); if(b) b.co+=s.size; });
+  let rows=[...m.values()].map(b=>({...b,wcN:b.wc.size,ocN:b.oc.size,cols:new Set([...b.wc,...b.oc]).size,topN:b.top.size}));
+  const S={name:r=>r.name.toLowerCase(),w:r=>r.w,cols:r=>r.cols,wcN:r=>r.wcN,ocN:r=>r.ocN,co:r=>r.co,topN:r=>r.topN,last:r=>+(r.last||0)};
+  const g=S[BDE.sort]; rows.sort((a,b)=>{ const x=g(a),y=g(b); return (x<y?-1:x>y?1:0)*BDE.dir || b.cols-a.cols; });
+  const tot={w:RAW.w.filter(r=>r.bde).length, cols:new Set(rows.flatMap(r=>[...r.wc,...r.oc])).size, wc:new Set(rows.flatMap(r=>[...r.wc])).size, oc:new Set(rows.flatMap(r=>[...r.oc])).size, co:rows.reduce((s,r)=>s+r.co,0)};
+  $("b-n").textContent=rows.length; $("b-cols").textContent=fmt(tot.cols); $("b-oc").textContent=fmt(tot.oc); $("b-w").textContent=fmt(tot.w);
+  $("b-w-s").textContent=pct(tot.w,RAW.w.length)+" of all waitlist entries";
+  const best=[...rows].sort((a,b)=>b.cols-a.cols)[0]; $("b-n-s").textContent=best?"Top: "+best.name+" ("+best.cols+" colleges)":"";
+  const max=Math.max(1,...rows.map(r=>r.cols));
+  document.querySelectorAll("#b-table th[data-s]").forEach(th=>th.classList.toggle("on",th.dataset.s===BDE.sort));
+  const showTop=!!T50.list;
+  $("b-list").innerHTML=rows.length?rows.map((r,i)=>`<tr style="animation-delay:${Math.min(i,15)*25}ms">
+    <td class="rk">${i+1}</td><td><b>${escH(r.name)}</b></td>
+    <td><div class="bcell"><span class="num big">${r.cols}</span><span class="mini"><i style="width:${(r.cols/max*100).toFixed(1)}%"></i></span></div></td>
+    <td class="num">${r.wcN}</td><td class="num">${r.ocN}</td><td class="num">${fmt(r.w)}</td><td class="num">${r.co||'<span class="muted">0</span>'}</td>
+    <td class="num">${showTop?(r.topN||'<span class="muted">0</span>'):'<span class="muted">—</span>'}</td>
+    <td class="muted">${r.last?sday(r.last):"—"}</td></tr>`).join("")+`<tr class="tot"><td></td><td>Total</td><td><div class="bcell"><span class="num big">${fmt(tot.cols)}</span><span class="mini" style="visibility:hidden"></span></div></td><td class="num">${fmt(tot.wc)}</td><td class="num">${fmt(tot.oc)}</td><td class="num">${fmt(tot.w)}</td><td class="num">${fmt(tot.co)}</td><td></td><td></td></tr>`
+    :'<tr><td colspan="9" class="empty">No BDE names yet.</td></tr>';
+}
+document.addEventListener("click",e=>{ const th=e.target.closest("#b-table th[data-s]"); if(!th) return; const s=th.dataset.s; BDE.dir=BDE.sort===s?-BDE.dir:(s==="name"?1:-1); BDE.sort=s; renderBDE(); });
+
+function renderOrgTable(colleges){
+  const rows=[...colleges].sort((a,b)=>(+(b.at||0))-(+(a.at||0)));
+  $("c-list-t").textContent=pl(rows.length,"college");
+  $("c-list").innerHTML=rows.length?rows.map((r,i)=>{ const t=topOf(r.college);
+    return `<tr style="animation-delay:${Math.min(i,15)*20}ms"><td class="rk">${i+1}</td><td><div class="cn">${escH(r.college||"—")}</div></td><td>${escH(r.state||"—")}</td><td>${escH(r.bde||"—")}</td><td class="num">${r.co.length}</td><td>${t?`<span class="stt both">#${t.rank}</span>`:'<span class="muted">—</span>'}</td><td class="muted">${r.at?sday(r.at):"—"}</td></tr>`; }).join("")
+    :'<tr><td colspan="7" class="empty">No colleges match.</td></tr>';
+}
+function renderExtras(){ renderTop50(); renderBDE(); }
 
 /* ================= toasts ================= */
 function toast(msg,icon="+",cls=""){
