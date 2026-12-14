@@ -414,6 +414,16 @@
   .log .m small{color:var(--ink-3);font-size:12px}
   .log time{font-size:12px;color:var(--sage-dk);font-weight:700;white-space:nowrap}
   .empty{color:var(--ink-3);font-size:13px;padding:14px 0}
+  .grid.g-bc{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+  .grid.g-bc .card:first-child .hb{grid-template-columns:22px minmax(110px,44%) minmax(0,1fr) auto}
+  .grid.g-bc .card:last-child .hb{grid-template-columns:22px minmax(160px,56%) minmax(0,1fr) auto}
+  @media (max-width:920px){.grid.g-bc{grid-template-columns:minmax(0,1fr)}}
+  .t50-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .t50-tools .sortsel select{width:auto!important;max-width:240px;flex:none}
+  .sortsel{flex:none;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--ink-3)}
+  .sortsel select{appearance:none;-webkit-appearance:none;height:34px;border:1px solid var(--line);background:var(--cream-lt);border-radius:10px;padding:0 30px 0 12px;font:inherit;font-size:13px;font-weight:700;color:var(--burg);cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--sage-dk) 50%),linear-gradient(135deg,var(--sage-dk) 50%,transparent 50%);background-position:calc(100% - 16px) 15px,calc(100% - 11px) 15px;background-size:5px 5px;background-repeat:no-repeat}
+  .sortsel select:focus{outline:none;border-color:var(--burg-lt);box-shadow:0 0 0 4px rgba(184,96,111,.15)}
+  .mt th.sorted{color:var(--burg)}
   .ch h2 .sub{font-weight:500;color:var(--ink-3);font-size:13px}
   .mt th.num,.mt td.num{text-align:right}
   .mt td.rk{color:var(--ink-3);font-weight:800;width:36px}
@@ -536,7 +546,7 @@
       <div class="kpi loading"><div class="l"><b></b>Via BDE referral</div><div class="v" data-k="w-ref">0</div><div class="s" id="w-ref-s"></div></div>
     </div>
     <div class="card reveal"><div class="ch"><div class="ch-l"><h2 id="w-days-h" data-base="New entries">New entries · daily</h2><span class="tot" id="w-days-t">…</span></div><div class="seg" data-for="w-days"><button data-m="day" aria-pressed="true">Daily</button><button data-m="week" aria-pressed="false">Weekly</button><button data-m="month" aria-pressed="false">Monthly</button></div></div><div class="cols" id="w-days"><div class="sk tall"></div></div></div>
-    <div class="grid">
+    <div class="grid g-bc">
       <div class="card reveal"><div class="ch"><h2>Referrals by BDE</h2><span class="tot" id="w-bde-t">…</span></div><div id="w-bde"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
       <div class="card reveal"><div class="ch"><h2>College-wise count</h2><span class="tot" id="w-col-t">…</span></div><div id="w-col"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
     </div>
@@ -580,10 +590,10 @@
         <div class="kpi"><div class="l"><b></b>Not reached yet</div><div class="v" id="t-none">0</div><div class="s" id="t-none-s"></div></div>
       </div>
       <div class="card">
-        <div class="ch"><h2>All 50 colleges</h2><div class="seg" id="t-f"><button data-f="all" aria-pressed="true">All <span class="n"></span></button><button data-f="reached" aria-pressed="false">Reached <span class="n"></span></button><button data-f="org" aria-pressed="false">Organisers <span class="n"></span></button><button data-f="wl" aria-pressed="false">Waitlist only <span class="n"></span></button><button data-f="none" aria-pressed="false">Not reached <span class="n"></span></button></div></div>
+        <div class="ch"><h2>All 50 colleges</h2><div class="t50-tools"><label class="sortsel">Sort by<select id="t-sort"><option value="rank">NIRF rank</option><option value="w">Most waitlist</option><option value="org">Organisers onboarded first</option><option value="co">Most co-organisers</option><option value="total">Most overall (waitlist + co-organisers)</option></select></label><div class="seg" id="t-f"><button data-f="all" aria-pressed="true">All <span class="n"></span></button><button data-f="reached" aria-pressed="false">Reached <span class="n"></span></button><button data-f="org" aria-pressed="false">Organisers <span class="n"></span></button><button data-f="wl" aria-pressed="false">Waitlist only <span class="n"></span></button><button data-f="none" aria-pressed="false">Not reached <span class="n"></span></button></div></div></div>
         <div class="tbar" id="t-bar"></div>
         <div class="tlegend"><span><i class="s-both"></i>Organisers + waitlist</span><span><i class="s-org"></i>Organisers only</span><span><i class="s-wl"></i>Waitlist only</span><span><i class="s-none"></i>Not reached</span></div>
-        <div class="tscroll"><table class="mt t50"><thead><tr><th>Rank</th><th>College</th><th>Status</th><th class="num">Waitlist</th><th class="num">Organisers</th><th class="num">Co-organisers</th><th>BDE</th></tr></thead><tbody id="t-list"><tr><td colspan="7"><div class="sk"></div><div class="sk"></div></td></tr></tbody></table></div>
+        <div class="tscroll"><table class="mt t50"><thead><tr><th>Rank</th><th>College</th><th>Status</th><th class="num" data-c="w">Waitlist</th><th class="num" data-c="org">Organisers</th><th class="num" data-c="co">Co-organisers</th><th>BDE</th></tr></thead><tbody id="t-list"><tr><td colspan="7"><div class="sk"></div><div class="sk"></div></td></tr></tbody></table></div>
       </div>
     </div>
   </section>
@@ -1160,6 +1170,10 @@ function renderTop50(){
   $("t-bar").innerHTML=["both","org","wl","none"].map(k=>{ const n=rows.filter(r=>r.st===k).length; return n?`<i class="s-${k}" style="flex:${n}" title="${n}"></i>`:""; }).join("");
   const f=T50.f||"all";
   const show=rows.filter(r=>f==="all"||(f==="reached"&&r.st!=="none")||(f==="none"&&r.st==="none")||(f==="org"&&r.org)||(f==="wl"&&r.w&&!r.org));
+  const so=T50.sort||"rank", byRank=(a,b)=>a.t.rank-b.t.rank;
+  const SK={rank:()=>0, w:(a,b)=>b.w-a.w, org:(a,b)=>(b.org-a.org)||(b.coN-a.coN), co:(a,b)=>b.coN-a.coN, total:(a,b)=>(b.w+b.coN)-(a.w+a.coN)};
+  show.sort((a,b)=>SK[so](a,b)||byRank(a,b));
+  document.querySelectorAll(".t50 th[data-c]").forEach(th=>th.classList.toggle("sorted",th.dataset.c===so||(so==="total"&&th.dataset.c!=="org")));
   document.querySelectorAll("#t-f button").forEach(b=>{ const k=b.dataset.f; b.querySelector(".n").textContent=k==="all"?N:k==="reached"?reached:k==="none"?N-reached:k==="org"?orgN:rows.filter(r=>r.w&&!r.org).length; });
   const ST={both:["Organisers + waitlist","both"],org:["Organisers onboarded","org"],wl:["Waitlist only","wl"],none:["Not reached yet","none"]};
   $("t-list").innerHTML=show.length?show.map((r,i)=>`<tr style="animation-delay:${Math.min(i,15)*25}ms">
@@ -1171,6 +1185,7 @@ function renderTop50(){
     <td class="num">${r.coN?r.coN:'<span class="muted">—</span>'}</td>
     <td class="muted">${escH([...r.bde].join(", "))||"—"}</td></tr>`).join(""):'<tr><td colspan="7" class="empty">None in this group.</td></tr>';
 }
+document.addEventListener("change",e=>{ if(e.target.id==="t-sort"){ T50.sort=e.target.value; renderTop50(); } });
 document.addEventListener("click",e=>{ const b=e.target.closest("#t-f button"); if(!b) return; T50.f=b.dataset.f; document.querySelectorAll("#t-f button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); renderTop50(); });
 
 const BDE={sort:"cols",dir:-1};
