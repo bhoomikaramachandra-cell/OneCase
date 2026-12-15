@@ -443,6 +443,23 @@
   .tbar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin:4px 0 10px;background:#F3EFE8}
   .tbar i,.tlegend i{display:block}
   .s-both{background:var(--burg)} .s-org{background:var(--burg-lt)} .s-wl{background:var(--sage)} .s-none{background:#E5DED2}
+  .s-up{background:var(--burg)} .s-in{background:var(--sage-dk)} .s-nr{background:#E2D6C4} .s-pd{background:repeating-linear-gradient(45deg,#EFE9DF 0 4px,#E2D9CB 4px 8px)}
+  .kpi .l b.b-up{background:var(--burg)} .kpi .l b.b-in{background:var(--sage-dk)} .kpi .l b.b-nr{background:#D5C6AF}
+  .sutbar{height:30px;border-radius:10px;margin:6px 0 14px}
+  .sutbar i{display:flex!important;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;transform-origin:left;animation:grow .9s var(--ease) both}
+  .sutbar i.s-nr,.sutbar i.s-pd{color:var(--ink-2)}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .sulegend{font-size:13px;gap:22px} .sulegend b{color:var(--ink)}
+  .sumsg{background:#F6E3E6;color:var(--burg);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;margin-bottom:10px}
+  .grid.g-su{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  @media (max-width:920px){.grid.g-su{grid-template-columns:minmax(0,1fr)}}
+  .sut th.num,.sut td.num{text-align:right}
+  .sut td.c-up{color:var(--burg);font-weight:800} .sut td.c-in{color:var(--sage-dk);font-weight:800} .sut td.c-nr{color:var(--ink-3);font-weight:700}
+  .sut th.sorted{color:var(--burg)}
+  .sbar{display:flex;width:110px;height:8px;border-radius:4px;overflow:hidden;gap:1px;background:#F3EFE8;flex:none}
+  .sbar i{display:block}
+  .g-su .sbar{display:none} .g-su .sut th{white-space:normal;line-height:1.2;vertical-align:bottom} .g-su .sut td b{white-space:nowrap} .g-su .sut th,.g-su .sut td{padding-left:6px;padding-right:6px}
+  .regc{display:flex;align-items:center;gap:10px;justify-content:flex-end} .regc b{min-width:38px;text-align:right;color:var(--ink)}
   .tlegend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink-2);margin-bottom:12px}
   .tlegend span{display:inline-flex;align-items:center;gap:6px} .tlegend i{width:10px;height:10px;border-radius:3px}
   #t-f .n,.seg .n{font-size:10px;opacity:.7;margin-left:3px}
@@ -514,6 +531,7 @@
     <button class="tab" role="tab" data-view="waitlist" aria-selected="true">Waitlist</button>
     <button class="tab" role="tab" data-view="committee" aria-selected="false">Organiser Onboarding</button>
     <button class="tab" role="tab" data-view="top50" aria-selected="false">Top 50</button>
+    <button class="tab" role="tab" data-view="signup" aria-selected="false">Sign In / Sign Up</button>
     <button class="tab" role="tab" data-view="bde" aria-selected="false">BDEs</button>
     <button class="tab adm" role="tab" data-view="admin" aria-selected="false">Admin</button>
   </div>
@@ -598,6 +616,22 @@
         <div class="tlegend"><span><i class="s-both"></i>Organisers + waitlist</span><span><i class="s-org"></i>Organisers only</span><span><i class="s-wl"></i>Waitlist only</span><span><i class="s-none"></i>Not reached</span></div>
         <div class="tscroll"><table class="mt t50"><thead><tr><th>Rank</th><th>College</th><th>Status</th><th class="num" data-c="w">Waitlist</th><th class="num" data-c="org">Organisers</th><th class="num" data-c="co">Co-organisers</th><th>BDE</th></tr></thead><tbody id="t-list"><tr><td colspan="7"><div class="sk"></div><div class="sk"></div></td></tr></tbody></table></div>
       </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-signup">
+    <div class="head"><div><h1>Sign In / Sign Up</h1></div><div class="headnote">From the “Sign In / Sign Up” column of the Waitlist sheet</div></div>
+    <div class="kpis">
+      <div class="kpi hero-k"><div class="l"><b></b>Waitlist people</div><div class="v" id="s-reg">0</div><div class="s" id="s-reg-s"></div></div>
+      <div class="kpi"><div class="l"><b class="b-up"></b>Sign Up</div><div class="v" id="s-up">0</div><div class="s" id="s-up-s"></div></div>
+      <div class="kpi"><div class="l"><b class="b-in"></b>Sign In</div><div class="v" id="s-in">0</div><div class="s" id="s-in-s"></div></div>
+      <div class="kpi"><div class="l"><b class="b-nr"></b>Not Registered</div><div class="v" id="s-nr">0</div><div class="s" id="s-nr-s"></div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><h2>Split</h2><span class="tot" id="s-tot">…</span></div>
+      <div class="sumsg" id="s-msg" hidden></div>
+      <div class="tbar sutbar" id="s-bar"></div>
+      <div class="tlegend sulegend" id="s-legend"></div>
     </div>
   </section>
 
@@ -1042,9 +1076,10 @@ async function load(name){
 const prev={}; let hiddenW=0;
 
 function parseWaitlist({head,data}){
-  const iRef=col(head,/referr/i), iCol=col(head,/college\s*name/i), iSt=col(head,/state/i), iAt=col(head,/submitted|ted at/i), iYr=col(head,/^year$/i), iAd=col(head,/admission/i);
+  const iRef=col(head,/referr/i), iCol=col(head,/college\s*name/i), iSt=col(head,/state/i), iAt=col(head,/submitted|ted at/i), iYr=col(head,/^year$/i), iAd=col(head,/admission/i), iSu=col(head,/sign\s*-?\s*(in|up)/i);
   if(iCol<0) throw new Error("column 'College Name' not found");
-  let rows=data.map(r=>({bde:norm(r[iRef]), college:norm(r[iCol]), state:norm(r[iSt]), at:iAt>=0?parseDate(r[iAt]):null, year:norm(r[iYr]), adm:iAd>=0?norm(r[iAd]):""}));
+  let rows=data.map(r=>({bde:norm(r[iRef]), college:norm(r[iCol]), state:norm(r[iSt]), at:iAt>=0?parseDate(r[iAt]):null, year:norm(r[iYr]), adm:iAd>=0?norm(r[iAd]):"", su:iSu>=0?suOf(r[iSu]):null}));
+  SU.has=iSu>=0;
   const before=rows.length; rows=rows.filter(r=>!WAITLIST_TEST_RE.test(r.bde)&&!WAITLIST_TEST_RE.test(r.college)); hiddenW=before-rows.length;
   newToast("waitlist",rows.length,"new waitlist entr","y","ies");
   RAW.w=rows; syncFilterBar("w"); renderWaitlist(); renderExtras();
@@ -1076,7 +1111,7 @@ function renderWaitlist(){
 }
 
 function parseCommittee({head,data}){
-  const iCol=col(head,/college\s*name/i), iSt=col(head,/state/i), iRef=col(head,/referr|bde/i), iAt=col(head,/submitted|ted at/i), iYr=col(head,/^year$/i), iAd=col(head,/admission/i);
+  const iCol=col(head,/college\s*name/i), iSt=col(head,/state/i), iRef=col(head,/referr|bde/i), iAt=col(head,/submitted|ted at/i), iYr=col(head,/^year$/i), iAd=col(head,/admission/i), iSu=col(head,/sign\s*-?\s*(in|up)/i);
   const iCo=[1,2,3].map(n=>col(head,new RegExp("co.?organi[sz]er\\s*"+n,"i")));
   if(iCol<0) throw new Error("column 'College Name' not found");
   const rows=data.map(r=>{
@@ -1231,7 +1266,50 @@ function renderOrgTable(colleges){
     return `<tr style="animation-delay:${Math.min(i,15)*20}ms"><td class="rk">${i+1}</td><td><div class="cn">${escH(r.college||"—")}</div></td><td>${escH(r.state||"—")}</td><td>${escH(r.bde||"—")}</td><td class="num">${r.co.length}</td><td>${t?`<span class="stt both">#${t.rank}</span>`:'<span class="muted">—</span>'}</td><td class="muted">${r.at?sday(r.at):"—"}</td></tr>`; }).join("")
     :'<tr><td colspan="7" class="empty">No colleges match.</td></tr>';
 }
-function renderExtras(){ renderTop50(); renderBDE(); }
+
+/* ================= Sign In / Sign Up ================= */
+const SU={has:false, sort:"n"};
+const SUK=[["up","Sign Up",""],["in","Sign In",""],["nr","Not Registered",""],["pd","Blank",""]];
+function suOf(v){
+  const t=String(v||"").toLowerCase().replace(/[^a-z]/g,"");
+  if(!t) return "pd";
+  if(/signup|signedup|newuser|^new$|register(ed)?$/.test(t)&&!/not|un/.test(t)) return "up";
+  if(/signin|signedin|login|loggedin|existing/.test(t)) return "in";
+  return "nr";
+}
+function suCount(rows){ const c={up:0,in:0,nr:0,pd:0,n:rows.length}; rows.forEach(r=>c[r.su||"pd"]++); c.reg=c.up+c.in; c.chk=c.n-c.pd; return c; }
+function suGroups(rows,getName,blank){
+  const m=new Map(); rows.forEach(r=>{ const nm=getName(r)||blank, k=key(nm); if(!m.has(k)) m.set(k,{name:nm,rows:[]}); m.get(k).rows.push(r); });
+  return [...m.values()].map(g=>({name:g.name,...suCount(g.rows)}));
+}
+const regPct=c=>c.chk?c.reg/c.chk:0;
+function suHead(id,first,showPd,sorted){
+  $(id).innerHTML=`<tr><th>#</th><th>${first}</th><th class="num${sorted==="n"?" sorted":""}">People</th><th class="num${sorted==="up"?" sorted":""}">Sign Up</th><th class="num${sorted==="in"?" sorted":""}">Sign In</th><th class="num${sorted==="nr"?" sorted":""}">Not Registered</th>${showPd?'<th class="num">Not checked</th>':""}<th class="num${sorted==="lo"||sorted==="hi"?" sorted":""}">Registered</th></tr>`;
+}
+function suRows(id,groups,showPd,big){
+  const z=v=>v?fmt(v):'<span class="muted">0</span>';
+  $(id).innerHTML=groups.length?groups.map((g,i)=>`<tr style="animation-delay:${Math.min(i,15)*22}ms"><td class="rk">${i+1}</td><td>${big?`<div class="cn">${escH(g.name)}</div>`:`<b>${escH(g.name)}</b>`}</td>
+    <td class="num"><b>${fmt(g.n)}</b></td><td class="num c-up">${z(g.up)}</td><td class="num c-in">${z(g.in)}</td><td class="num c-nr">${z(g.nr)}</td>${showPd?`<td class="num muted">${z(g.pd)}</td>`:""}
+    <td class="num"><div class="regc"><span class="sbar">${["up","in","nr","pd"].map(k=>g[k]?`<i class="s-${k}" style="flex:${g[k]}"></i>`:"").join("")}</span><b>${g.chk?pct(g.reg,g.chk):"—"}</b></div></td></tr>`).join("")
+    :`<tr><td colspan="9" class="empty">No entries yet.</td></tr>`;
+}
+function renderSignup(){
+  if(!RAW.w) return;
+  const W=RAW.w, c=suCount(W);
+  const msg=$("s-msg");
+  if(!SU.has){ msg.hidden=false; msg.textContent="The Waitlist sheet has no “Sign In / Sign Up” column yet, so nothing can be counted."; }
+  else msg.hidden=true;
+  const base=c.chk;
+  $("s-reg").textContent=fmt(c.n); $("s-reg-s").textContent=fmt(c.reg)+" registered on OneCase · "+pct(c.reg,c.n);
+  $("s-up").textContent=fmt(c.up); $("s-up-s").textContent=pct(c.up,c.n)+" of the waitlist";
+  $("s-in").textContent=fmt(c.in); $("s-in-s").textContent=pct(c.in,c.n)+" of the waitlist";
+  $("s-nr").textContent=fmt(c.nr); $("s-nr-s").textContent=pct(c.nr,c.n)+" of the waitlist";
+  $("s-tot").textContent=fmt(c.n)+(c.n===1?" person":" people")+(c.pd?" · "+fmt(c.pd)+" blank":"");
+  const keys=SUK.filter(k=>k[0]!=="pd"||c.pd);
+  $("s-bar").innerHTML=keys.map(([k,l])=>c[k]?`<i class="s-${k}" style="flex:${c[k]}" title="${l}: ${c[k]}">${c[k]/c.n>.07?pct(c[k],c.n):""}</i>`:"").join("");
+  $("s-legend").innerHTML=keys.map(([k,l,d])=>`<span><i class="s-${k}"></i><b>${l}</b> ${fmt(c[k])} · ${pct(c[k],c.n)}</span>`).join("");
+}
+function renderExtras(){ renderSignup(); renderTop50(); renderBDE(); }
 
 /* ================= toasts ================= */
 function toast(msg,icon="+",cls=""){
