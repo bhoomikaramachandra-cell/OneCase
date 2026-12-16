@@ -459,6 +459,26 @@
   .ybar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;transform-origin:left;animation:grow .9s var(--ease) both}
   .ybar i.s-nr,.ybar i.s-pd{color:var(--ink-2)}
   .yoat tr.tot td{border-top:2px solid var(--line);background:var(--cream-lt)}
+  .ysub{margin:-4px 0 14px;font-size:13px;color:var(--ink-3)}
+  .ysearch{height:34px;border:1px solid var(--line);background:var(--cream-lt);border-radius:10px;padding:0 12px;font:inherit;font-size:13px;color:var(--ink);width:240px;max-width:100%}
+  .ysearch:focus{outline:none;border-color:var(--burg-lt);box-shadow:0 0 0 4px rgba(184,96,111,.15)}
+  .ygrid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
+  @media (max-width:600px){.ygrid{grid-template-columns:minmax(0,1fr)}}
+  .yc{border:1px solid var(--line);background:var(--cream-lt);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;animation:fadeUp .5s var(--ease) both}
+  .yc .yt{display:flex;gap:12px;align-items:flex-start}
+  .yc .ya{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;color:var(--cream);background:linear-gradient(135deg,var(--burg-md),var(--burg-dk));font-size:15px}
+  .yc .yn{font-weight:800;color:var(--ink);font-size:15px;line-height:1.25}
+  .yc .ycol{font-size:12.5px;color:var(--ink-2);margin-top:2px;line-height:1.35}
+  .yc .ytags{display:flex;flex-wrap:wrap;gap:6px}
+  .yc .ytag{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;background:var(--sage-xl);color:var(--sage-dk);white-space:nowrap}
+  .yc .ytag.yoa{background:#F6E3E6;color:var(--burg)}
+  .yc blockquote{margin:0;padding:10px 14px;border-left:3px solid var(--burg-lt);background:var(--card);border-radius:0 10px 10px 0;font-size:13.5px;line-height:1.55;color:var(--ink);white-space:pre-line;word-break:break-word}
+  .yc blockquote.cut{max-height:7.8em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent)}
+  .yc .yrd{align-self:flex-start;appearance:none;border:0;background:none;padding:0;font:inherit;font-size:12px;font-weight:800;color:var(--burg);cursor:pointer}
+  .yc .ynone{font-size:13px;color:var(--ink-3);font-style:italic}
+  .yvid{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;text-decoration:none;font-size:13px;font-weight:800;color:var(--cream);background:var(--burg);border-radius:10px;padding:8px 14px;transition:background .2s}
+  .yvid:hover{background:var(--burg-dk)} .yvid b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--cream);color:var(--burg);font-size:9px}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .sutiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
   .sutile{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:var(--cream-lt);border-radius:14px;padding:14px 16px}
   .sutile>i{width:12px;height:12px;border-radius:4px;margin-top:4px;flex:none}
@@ -616,6 +636,11 @@
       <div class="card reveal"><div class="ch"><h2>By year of admission</h2><span class="tot" id="c-adm-t">…</span></div><div id="c-adm"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
     </div>
     <div class="card reveal"><div class="ch"><h2>Onboarded colleges</h2><span class="tot" id="c-list-t">…</span></div><div class="tscroll tbl-scroll"><table class="mt"><thead><tr><th>#</th><th>College</th><th>State</th><th>BDE</th><th class="num">Co-organisers</th><th>Top 50</th><th>Onboarded</th></tr></thead><tbody id="c-list"><tr><td colspan="7"><div class="sk"></div></td></tr></tbody></table></div></div>
+    <div class="card reveal"><div class="ch"><div class="ch-l"><h2>Organisers · Why OneCase</h2><span class="tot" id="y-t">…</span></div><div class="t50-tools"><input class="ysearch" id="y-q" type="search" placeholder="Search name, college or answer"><div class="seg" id="y-f"><button data-f="all" aria-pressed="true">All <span class="n"></span></button><button data-f="text" aria-pressed="false">Written <span class="n"></span></button><button data-f="vid" aria-pressed="false">Video <span class="n"></span></button></div></div></div>
+      <p class="ysub">“Why OneCase, and how will you promote it in your college?” — what each organiser wrote or the 1-minute video they shared.</p>
+      <div class="ygrid" id="y-list"><div class="sk"></div><div class="sk"></div></div>
+      <button class="more" id="y-more" hidden>Show all</button>
+    </div>
     <div class="card reveal"><div class="ch"><h2>Colleges by state</h2><span class="tot" id="c-st-t">…</span></div><div class="geo"><div class="map" id="c-map"><div class="sk tall"></div></div><div id="c-st"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div></div>
   </section>
 
@@ -1135,12 +1160,12 @@ function renderWaitlist(){
 }
 
 function parseCommittee({head,data}){
-  const iCol=col(head,/college\s*name/i), iSt=col(head,/state/i), iRef=col(head,/referr|bde/i), iAt=col(head,/submitted|ted at/i), iYr=col(head,/^year$/i), iAd=col(head,/admission/i), iSu=col(head,/sign\s*-?\s*(in|up)/i);
+  const iCol=col(head,/college\s*name/i), iSt=col(head,/state/i), iRef=col(head,/referr|bde/i), iAt=col(head,/submitted|ted at/i), iYr=col(head,/^year$/i), iAd=col(head,/admission/i), iSu=col(head,/sign\s*-?\s*(in|up)/i), iNm=col(head,/full\s*name/i), iWhy=col(head,/why\s*one\s*case/i), iVid=col(head,/video/i);
   const iCo=[1,2,3].map(n=>col(head,new RegExp("co.?organi[sz]er\\s*"+n,"i")));
   if(iCol<0) throw new Error("column 'College Name' not found");
   const rows=data.map(r=>{
     const co=[]; iCo.forEach(i=>{ if(i>=0){ const v=norm(r[i]); if(v&&!co.some(x=>key(x)===key(v))) co.push(v);} });
-    return {college:norm(r[iCol]), state:norm(r[iSt]), bde:norm(r[iRef]), at:iAt>=0?parseDate(r[iAt]):null, year:norm(r[iYr]), adm:iAd>=0?norm(r[iAd]):"", co};
+    return {college:norm(r[iCol]), state:norm(r[iSt]), bde:norm(r[iRef]), at:iAt>=0?parseDate(r[iAt]):null, year:norm(r[iYr]), adm:iAd>=0?norm(r[iAd]):"", co, name:iNm>=0?norm(r[iNm]):"", why:iWhy>=0?String(r[iWhy]||"").trim():"", vid:iVid>=0?String(r[iVid]||"").trim():""};
   }).filter(r=>r.college||r.co.length||r.bde);
   newToast("committee",distinct(rows,r=>key(r.college)),"new college","","s"," onboarded");
   RAW.c=rows; syncFilterBar("c"); renderCommittee(); renderExtras();
@@ -1177,6 +1202,7 @@ function renderCommittee(){
   const ad=countBy(colleges,r=>r.adm).sort((a,b)=>(b.name===BLANK)-(a.name===BLANK)||String(b.name).localeCompare(String(a.name)));
   hbars("c-adm",ad,n,{sage:true,noRank:true,onPick:v=>pick("c","adm",v),sel:F.c.adm}); $("c-adm-t").textContent=pl(ad.filter(x=>x.name!==BLANK).length,"batch").replace("batchs","batches");
   renderOrgTable(colleges);
+  renderWhy(rows);
 }
 
 /* ================= Top 50 (NIRF) + BDE scoreboard ================= */
@@ -1345,6 +1371,40 @@ function renderSignup(){
     :`<tr><td colspan="8" class="empty">No entries yet.</td></tr>`;
   $("s-yoa-t").textContent=pl(yrs.filter(g=>g.y!=="Not given").length,"year")+" · % within each year";
 }
+
+/* ================= Organisers · Why OneCase ================= */
+const WHY={rows:[],f:"all",q:"",all:false};
+const urlsIn=t=>(String(t||"").match(/https?:\/\/[^\s,;]+/g)||[]);
+function renderWhy(rows){ if(rows) WHY.rows=[...rows].filter(r=>r.name||r.why||r.vid).sort((a,b)=>(+(b.at||0))-(+(a.at||0))); drawWhy(); }
+function drawWhy(){
+  const R=WHY.rows, q=WHY.q.trim().toLowerCase();
+  const has={text:r=>!!r.why, vid:r=>!!r.vid};
+  const cnt={all:R.length, text:R.filter(has.text).length, vid:R.filter(has.vid).length};
+  document.querySelectorAll("#y-f button").forEach(b=>b.querySelector(".n").textContent=cnt[b.dataset.f]);
+  let show=R.filter(r=>WHY.f==="all"||has[WHY.f](r));
+  if(q) show=show.filter(r=>[r.name,r.college,r.why,r.bde,r.adm].join(" ").toLowerCase().includes(q));
+  $("y-t").textContent=fmt(show.length)+(show.length===1?" organiser":" organisers");
+  const LIM=12, list=WHY.all?show:show.slice(0,LIM);
+  const more=$("y-more"); more.hidden=show.length<=LIM; more.textContent=WHY.all?"Show less":"Show all "+fmt(show.length);
+  const ini=n=>(n||"?").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("");
+  $("y-list").innerHTML=list.length?list.map((r,i)=>{
+    const urls=urlsIn(r.vid), vidTxt=urls.length?"":r.vid;
+    const long=(r.why||"").length>260;
+    return `<div class="yc" style="animation-delay:${Math.min(i,12)*40}ms">
+      <div class="yt"><div class="ya">${escH(ini(r.name))}</div><div><div class="yn">${escH(r.name||"Name not given")}</div><div class="ycol">${escH(r.college||"College not given")}</div></div></div>
+      <div class="ytags">${r.adm?`<span class="ytag yoa">YOA ${escH(r.adm)}</span>`:""}${r.year?`<span class="ytag">${escH(r.year)}</span>`:""}${r.bde?`<span class="ytag">BDE: ${escH(r.bde)}</span>`:""}${r.at?`<span class="ytag">${sday(r.at)}</span>`:""}</div>
+      ${r.why?`<blockquote class="${long?"cut":""}">${escH(r.why)}</blockquote>${long?'<button class="yrd" type="button">Read more</button>':""}`:""}
+      ${urls.map((u,k)=>`<a class="yvid" href="${escH(u)}" target="_blank" rel="noopener"><b>▶</b>Watch 1-minute video${urls.length>1?" "+(k+1):""}</a>`).join("")}
+      ${vidTxt?`<blockquote>${escH(vidTxt)}</blockquote>`:""}
+      ${!r.why&&!r.vid?'<div class="ynone">No answer or video shared.</div>':""}
+    </div>`; }).join(""):'<div class="empty">No organisers match.</div>';
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("#y-f button"); if(b){ WHY.f=b.dataset.f; document.querySelectorAll("#y-f button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); drawWhy(); return; }
+  if(e.target.id==="y-more"){ WHY.all=!WHY.all; drawWhy(); return; }
+  const rd=e.target.closest(".yc .yrd"); if(rd){ const bq=rd.previousElementSibling; const cut=bq.classList.toggle("cut"); rd.textContent=cut?"Read more":"Show less"; }
+});
+document.addEventListener("input",e=>{ if(e.target.id==="y-q"){ WHY.q=e.target.value; drawWhy(); } });
 function renderExtras(){ renderSignup(); renderTop50(); renderBDE(); }
 
 /* ================= toasts ================= */
