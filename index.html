@@ -722,7 +722,7 @@
   <section class="view" id="view-signup">
     <div class="head"><div><h1>Sign In / Sign Up</h1></div><div class="headnote">From the “Sign In / Sign Up” column of the Waitlist sheet</div></div>
     <div class="kpis">
-      <div class="kpi hero-k"><div class="l"><b></b>Waitlist people</div><div class="v" id="s-reg">0</div><div class="s" id="s-reg-s"></div></div>
+      <div class="kpi hero-k"><div class="l"><b></b>Waitlist students</div><div class="v" id="s-reg">0</div><div class="s" id="s-reg-s"></div></div>
       <div class="kpi"><div class="l"><b class="b-up"></b>Sign Up · new users</div><div class="v" id="s-up">0</div><div class="s" id="s-up-s"></div></div>
       <div class="kpi"><div class="l"><b class="b-in"></b>Sign In · existing users</div><div class="v" id="s-in">0</div><div class="s" id="s-in-s"></div></div>
       <div class="kpi"><div class="l"><b class="b-nr"></b>Not Registered · not on OneCase</div><div class="v" id="s-nr">0</div><div class="s" id="s-nr-s"></div></div>
@@ -742,23 +742,23 @@
   </section>
 
   <section class="view" id="view-rm">
-    <div class="head"><div><h1>Regional Managers</h1></div><div class="headnote">Each Regional Manager and the BDEs under them · waitlist people · all data, filters not applied</div></div>
+    <div class="head"><div><h1>Regional Managers</h1></div><div class="headnote">Each Regional Manager and the BDEs under them · waitlist students · all data, filters not applied</div></div>
     <div class="kpis">
       <div class="kpi hero-k"><div class="l"><b></b>Regional Managers</div><div class="v" id="r-n">0</div><div class="s" id="r-n-s"></div></div>
       <div class="kpi"><div class="l"><b></b>BDEs</div><div class="v" id="r-b">0</div><div class="s" id="r-b-s"></div></div>
-      <div class="kpi"><div class="l"><b></b>People with an RM</div><div class="v" id="r-p">0</div><div class="s" id="r-p-s"></div></div>
+      <div class="kpi"><div class="l"><b></b>Students with an RM</div><div class="v" id="r-p">0</div><div class="s" id="r-p-s"></div></div>
       <div class="kpi"><div class="l"><b></b>No RM yet</div><div class="v" id="r-x">0</div><div class="s" id="r-x-s"></div></div>
     </div>
     <div class="sumsg" id="r-msg" hidden></div>
     <div class="card">
       <div class="ch"><div class="ch-l"><h2>Regional Manager heat map</h2><span class="tot" id="r-hm-t">…</span></div></div>
-      <p class="ysub">Darker cell = higher number in that column. Rows run from most people to fewest.</p>
+      <p class="ysub">Darker cell = higher number in that column. Rows run from most students to fewest.</p>
       <div class="tscroll"><table class="hm" id="r-hm"><tbody><tr><td><div class="sk"></div></td></tr></tbody></table></div>
       <p class="hmnote" id="r-hm-n" hidden></p>
     </div>
     <div class="card">
       <div class="ch"><div class="ch-l"><h2>Who handles whom</h2><span class="tot" id="r-fl-t">…</span></div></div>
-      <p class="ysub">Each Regional Manager on the left, their BDEs on the right, biggest first. The bar shows each BDE's people split; the % is how many are registered on OneCase.</p>
+      <p class="ysub">Each Regional Manager on the left, their BDEs on the right, biggest first. The bar shows each BDE's students split; the % is how many are registered on OneCase.</p>
       <div class="flkey"><span><i class="s-up"></i>Sign Up</span><span><i class="s-in"></i>Sign In</span><span><i class="s-nr"></i>Not Registered</span><span class="pdk"><i class="s-pd"></i>Blank</span></div>
       <div id="r-flow"><div class="sk"></div><div class="sk"></div></div>
     </div>
@@ -774,7 +774,7 @@
     </div>
     <div class="card">
       <div class="ch"><h2>BDE scoreboard</h2><span class="tot">Click a column to sort</span></div>
-      <div class="tscroll"><table class="mt" id="b-table"><thead><tr><th>#</th><th data-s="name">BDE</th><th data-s="cols">Total colleges</th><th class="num" data-s="wcN">Waitlist colleges</th><th class="num" data-s="ocN">Organiser colleges</th><th class="num" data-s="w">Waitlist people</th><th class="num" data-s="co">Co-organisers</th><th class="num" data-s="topN">Top 50</th><th data-s="last">Last entry</th></tr></thead><tbody id="b-list"><tr><td colspan="9"><div class="sk"></div><div class="sk"></div></td></tr></tbody></table></div>
+      <div class="tscroll"><table class="mt" id="b-table"><thead><tr><th>#</th><th data-s="name">BDE</th><th data-s="cols">Total colleges</th><th class="num" data-s="wcN">Waitlist colleges</th><th class="num" data-s="ocN">Organiser colleges</th><th class="num" data-s="w">Waitlist students</th><th class="num" data-s="co">Co-organisers</th><th class="num" data-s="topN">Top 50</th><th data-s="last">Last entry</th></tr></thead><tbody id="b-list"><tr><td colspan="9"><div class="sk"></div><div class="sk"></div></td></tr></tbody></table></div>
     </div>
   </section>
 
@@ -1227,7 +1227,7 @@ function renderWaitlist(){
   setNum("w-7d",w7); setSub("w-7d-s",[p7?delta((w7>=p7?"▲ ":"▼ ")+pct(Math.abs(w7-p7),p7)):"", p7?" vs previous 7 days":"new entries"]);
   setNum("w-colleges",nCol); setSub("w-colleges-s",["across "+pl(nSt,"state")]);
   setNum("w-ref",referred); setSub("w-ref-s",[delta(pct(referred,total)), " of all entries"]);
-  $("w-note").textContent=fmt(total)+" people · "+pl(nCol,"college");
+  $("w-note").textContent=fmt(total)+" students · "+pl(nCol,"college");
 
   dayChart("w-days",dates,rangeOf("w")); $("w-days-t").textContent=fmt(dates.length)+(dates.length===1?" entry":" entries");
   const bde=countBy(rows.filter(r=>r.bde),r=>r.bde); hbars("w-bde",bde,referred,{onPick:v=>pick("w","bde",v),sel:F.w.bde}); $("w-bde-t").textContent=pl(bde.length,"BDE")+" · "+fmt(referred);
@@ -1343,7 +1343,7 @@ function renderTop50(){
   const wlPeople=rows.reduce((s,r)=>s+r.w,0);
   $("t-reached").textContent=reached; $("t-reached-s").textContent="of "+N+" · "+pct(reached,N);
   $("t-org").textContent=orgN; $("t-org-s").textContent="of "+N+" · "+pct(orgN,N);
-  $("t-wl").textContent=wlN; $("t-wl-s").textContent=fmt(wlPeople)+" people · "+pct(wlPeople,W.length)+" of the waitlist";
+  $("t-wl").textContent=wlN; $("t-wl-s").textContent=fmt(wlPeople)+" students · "+pct(wlPeople,W.length)+" of the waitlist";
   $("t-none").textContent=N-reached; $("t-none-s").textContent=pct(N-reached,N)+" still to reach";
   $("t-bar").innerHTML=["both","org","wl","none"].map(k=>{ const n=rows.filter(r=>r.st===k).length; return n?`<i class="s-${k}" style="flex:${n}" title="${n}"></i>`:""; }).join("");
   const f=T50.f||"all";
@@ -1422,7 +1422,7 @@ function suGroups(rows,getName,blank){
 }
 const regPct=c=>c.chk?c.reg/c.chk:0;
 function suHead(id,first,showPd,sorted){
-  $(id).innerHTML=`<tr><th>#</th><th>${first}</th><th class="num${sorted==="n"?" sorted":""}">People</th><th class="num${sorted==="up"?" sorted":""}">Sign Up</th><th class="num${sorted==="in"?" sorted":""}">Sign In</th><th class="num${sorted==="nr"?" sorted":""}">Not Registered</th>${showPd?'<th class="num">Not checked</th>':""}<th class="num${sorted==="lo"||sorted==="hi"?" sorted":""}">Registered</th></tr>`;
+  $(id).innerHTML=`<tr><th>#</th><th>${first}</th><th class="num${sorted==="n"?" sorted":""}">Students</th><th class="num${sorted==="up"?" sorted":""}">Sign Up</th><th class="num${sorted==="in"?" sorted":""}">Sign In</th><th class="num${sorted==="nr"?" sorted":""}">Not Registered</th>${showPd?'<th class="num">Not checked</th>':""}<th class="num${sorted==="lo"||sorted==="hi"?" sorted":""}">Registered</th></tr>`;
 }
 function suRows(id,groups,showPd,big){
   const z=v=>v?fmt(v):'<span class="muted">0</span>';
@@ -1442,18 +1442,18 @@ function renderSignup(){
   $("s-up").textContent=fmt(c.up); $("s-up-s").textContent=pct(c.up,c.n)+" of the waitlist";
   $("s-in").textContent=fmt(c.in); $("s-in-s").textContent=pct(c.in,c.n)+" of the waitlist";
   $("s-nr").textContent=fmt(c.nr); $("s-nr-s").textContent=pct(c.nr,c.n)+" of the waitlist";
-  $("s-tot").textContent=fmt(c.n)+(c.n===1?" person":" people")+(c.pd?" · "+fmt(c.pd)+" blank":"");
+  $("s-tot").textContent=fmt(c.n)+(c.n===1?" student":" students")+(c.pd?" · "+fmt(c.pd)+" blank":"");
   const keys=SUK.filter(k=>k[0]!=="pd"||c.pd);
   $("s-bar").innerHTML=keys.map(([k,l])=>c[k]?`<i class="s-${k}" style="flex:${c[k]}" title="${l}: ${c[k]}">${c[k]/c.n>=.14?`<small>${l}</small><em>${fmt(c[k])} · ${pct(c[k],c.n)}</em>`:c[k]/c.n>=.07?`<em>${fmt(c[k])} · ${pct(c[k],c.n)}</em>`:c[k]/c.n>=.03?`<em>${fmt(c[k])}</em>`:""}</i>`:"").join("");
   $("s-legend").innerHTML=keys.map(([k,l,d])=>`<div class="sutile"><i class="s-${k}"></i><div><div class="tt">${l}</div><div class="dd">${d}</div></div><div class="nn"><b>${fmt(c[k])}</b><span>${pct(c[k],c.n)}</span></div></div>`).join("");
-  $("s-sum").innerHTML=c.n?`Out of <b>${fmt(c.n)}</b> people on the waitlist, <b>${fmt(c.reg)} (${pct(c.reg,c.n)})</b> are on OneCase: <b class="k-up">${fmt(c.up)} new sign-up${c.up===1?"":"s"}</b> and <b class="k-in">${fmt(c.in)} existing user${c.in===1?"":"s"}</b>. <b>${fmt(c.nr)} (${pct(c.nr,c.n)})</b> ${c.nr===1?"is":"are"} not registered yet${c.pd?`, and <b>${fmt(c.pd)}</b> ${c.pd===1?"is":"are"} still blank in the sheet`:""}.`:"No waitlist entries yet.";
+  $("s-sum").innerHTML=c.n?`Out of <b>${fmt(c.n)}</b> students on the waitlist, <b>${fmt(c.reg)} (${pct(c.reg,c.n)})</b> are on OneCase: <b class="k-up">${fmt(c.up)} new sign-up${c.up===1?"":"s"}</b> and <b class="k-in">${fmt(c.in)} existing user${c.in===1?"":"s"}</b>. <b>${fmt(c.nr)} (${pct(c.nr,c.n)})</b> ${c.nr===1?"is":"are"} not registered yet${c.pd?`, and <b>${fmt(c.pd)}</b> ${c.pd===1?"is":"are"} still blank in the sheet`:""}.`:"No waitlist entries yet.";
   // Year of Admission
   const yk=keys.map(k=>k[0]);
   const ym=new Map(); W.forEach(r=>{ const y=(r.adm||"").trim()||"Not given"; if(!ym.has(y)) ym.set(y,[]); ym.get(y).push(r); });
   const yrs=[...ym.entries()].map(([y,rs])=>({y,...suCount(rs)})).sort((a,b)=>(a.y==="Not given")-(b.y==="Not given")||String(b.y).localeCompare(String(a.y),undefined,{numeric:true}));
   const cell=(g,k)=>`<td class="cnt ${k}"><b>${fmt(g[k])}</b><span>${pct(g[k],g.n)}</span></td>`;
   const bar=g=>`<td><div class="ybar">${yk.map(k=>g[k]?`<i class="s-${k}" style="flex:${g[k]}" title="${SUK.find(x=>x[0]===k)[1]}: ${g[k]} · ${pct(g[k],g.n)}">${g[k]/g.n>=.2?fmt(g[k])+" · "+pct(g[k],g.n):g[k]/g.n>=.09?fmt(g[k]):""}</i>`:"").join("")}</div></td>`;
-  $("s-yoa-h").innerHTML=`<tr><th>YOA</th><th class="cnt">People</th>${keys.map(k=>`<th class="cnt">${k[1]}</th>`).join("")}<th>Split</th></tr>`;
+  $("s-yoa-h").innerHTML=`<tr><th>YOA</th><th class="cnt">Students</th>${keys.map(k=>`<th class="cnt">${k[1]}</th>`).join("")}<th>Split</th></tr>`;
   $("s-yoa").innerHTML=yrs.length?yrs.map((g,i)=>`<tr style="animation-delay:${Math.min(i,15)*30}ms"><td class="yr">${escH(g.y)}</td><td class="cnt"><b>${fmt(g.n)}</b><span class="muted">${pct(g.n,c.n)} of all</span></td>${yk.map(k=>cell(g,k)).join("")}${bar(g)}</tr>`).join("")
     +`<tr class="tot"><td class="yr">All years</td><td class="cnt"><b>${fmt(c.n)}</b><span class="muted">100%</span></td>${yk.map(k=>cell(c,k)).join("")}${bar(c)}</tr>`
     :`<tr><td colspan="8" class="empty">No entries yet.</td></tr>`;
@@ -1516,14 +1516,14 @@ function renderRM(){
   const withRm=W.filter(r=>splitRM(r.rm).length);
   const bdeSet=new Set(withRm.map(r=>key(r.rmBde)).filter(Boolean));
   const showPd=W.some(r=>(r.su||"pd")==="pd"); document.querySelectorAll("#view-rm .pdk").forEach(x=>x.hidden=!showPd);
-  $("r-n").textContent=fmt(real.length); $("r-n-s").textContent=real[0]?"Most people: "+real[0].name:"";
+  $("r-n").textContent=fmt(real.length); $("r-n-s").textContent=real[0]?"Most students: "+real[0].name:"";
   $("r-b").textContent=fmt(bdeSet.size); $("r-b-s").textContent="Under a Regional Manager";
   $("r-p").textContent=fmt(withRm.length); $("r-p-s").textContent=pct(withRm.length,W.length)+" of the waitlist";
   $("r-x").textContent=fmt(none?none.n:0); $("r-x-s").textContent=pct(none?none.n:0,W.length)+" of the waitlist";
 
   // ---------- heat map ----------
   const rows=real.concat(none?[none]:[]);
-  const COLS=[["n","People",[110,26,44]],["up","Sign Up",[110,26,44]],["in","Sign In",[94,107,96]],["nr","Not Registered",[176,132,82]]]
+  const COLS=[["n","Students",[110,26,44]],["up","Sign Up",[110,26,44]],["in","Sign In",[94,107,96]],["nr","Not Registered",[176,132,82]]]
     .concat(showPd?[["pd","Blank",[150,140,128]]]:[]).concat([["regp","Registered",[94,107,96]],["bd","BDEs",[110,26,44]],["cols","Colleges",[110,26,44]]]);
   rows.forEach(g=>{ g.regp=g.chk?g.reg/g.chk:0; g.bd=g.bdes.filter(b=>b.name!=="No BDE").length; });
   const max={}; COLS.forEach(([k])=>max[k]=Math.max(k==="regp"?0.0001:1,...real.map(g=>g[k])));
@@ -1534,11 +1534,11 @@ function renderRM(){
   $("r-hm").innerHTML=`<thead><tr><th>Regional Manager</th>${COLS.map(([,l])=>`<th>${l}</th>`).join("")}</tr></thead><tbody>`+
     rows.map((g,i)=>`<tr class="${g.name===NONE?"none":""}"><td class="rmn" style="animation-delay:${i*50}ms"><b><span class="rk">${g.name===NONE?"–":i+1}</span>${escH(g.name)}${g.shared?`<span class="sh">${fmt(g.shared)} shared</span>`:""}</b><span>${g.name===NONE?"Not mapped to anyone yet":pl(g.bd,"BDE")+" · "+pl(g.cols,"college")}</span></td>`+
       COLS.map(([k,,c],j)=>`<td style="${g.name===NONE?"background:#F3EFE8;color:var(--ink-2)":cellBg(g[k],k,c)};animation-delay:${i*50+j*25}ms">${val(g,k)}${sub(g,k)}</td>`).join("")+`</tr>`).join("")+
-    `<tr class="tot"><td class="rmn"><b>All Regional Managers</b><span>Each person counted once</span></td>${COLS.map(([k])=>{ const v=k==="n"?U.n:k==="regp"?(U.chk?Math.round(U.reg/U.chk*100)+"%":"—"):k==="bd"?bdeSet.size:k==="cols"?distinct(withRm,r=>key(r.college)):U[k]; return `<td>${typeof v==="number"?fmt(v):v}${["up","in","nr","pd"].includes(k)?`<small>${pct(U[k],U.n)}</small>`:""}</td>`; }).join("")}</tr></tbody>`;
+    `<tr class="tot"><td class="rmn"><b>All Regional Managers</b><span>Each student counted once</span></td>${COLS.map(([k])=>{ const v=k==="n"?U.n:k==="regp"?(U.chk?Math.round(U.reg/U.chk*100)+"%":"—"):k==="bd"?bdeSet.size:k==="cols"?distinct(withRm,r=>key(r.college)):U[k]; return `<td>${typeof v==="number"?fmt(v):v}${["up","in","nr","pd"].includes(k)?`<small>${pct(U[k],U.n)}</small>`:""}</td>`; }).join("")}</tr></tbody>`;
   $("r-hm-t").textContent=pl(real.length,"Regional Manager");
   const sharedRms=real.filter(g=>g.shared);
   $("r-hm-n").hidden=!sharedRms.length;
-  if(sharedRms.length) $("r-hm-n").textContent="“Shared” = people whose Regional Managers cell names two RMs (e.g. Sushant Grover | Devender Sood). They count for both RMs, so the RM rows can add up to more than the total row, which counts each person once.";
+  if(sharedRms.length) $("r-hm-n").textContent="“Shared” = students whose Regional Managers cell names two RMs (e.g. Sushant Grover | Devender Sood). They count for both RMs, so the RM rows can add up to more than the total row, which counts each student once.";
 
   // ---------- flowchart ----------
   const segs=g=>["up","in","nr"].concat(showPd?["pd"]:[]).map(k=>g[k]?`<i class="s-${k}" style="flex:${g[k]}" title="${({up:"Sign Up",in:"Sign In",nr:"Not Registered",pd:"Blank"})[k]}: ${g[k]} · ${pct(g[k],g.n)}"></i>`:"").join("");
@@ -1547,7 +1547,7 @@ function renderRM(){
     const bmax=Math.max(1,...g.bdes.map(b=>b.n));
     return `<div class="fl${g.name===NONE?" none":""}" style="animation-delay:${i*90}ms">
       <div class="flrm"><div class="rk">${g.name===NONE?"Not mapped":"#"+(i+1)+" Regional Manager"}</div><div class="nm">${escH(g.name)}</div>
-        <div class="row"><div class="big">${fmt(g.n)}<small>${g.n===1?"person":"people"} · ${pl(g.bd,"BDE")}</small></div><div class="reg"><b>${g.chk?pct(g.reg,g.chk):"—"}</b>registered</div></div>
+        <div class="row"><div class="big">${fmt(g.n)}<small>${g.n===1?"student":"students"} · ${pl(g.bd,"BDE")}</small></div><div class="reg"><b>${g.chk?pct(g.reg,g.chk):"—"}</b>registered</div></div>
         <div class="mb">${segs(g)}</div>
         ${g.partners.length?`<div class="sh">Shares ${fmt(g.shared)} with ${escH(g.partners.join(", "))}</div>`:""}</div>
       <div class="fljoin"></div>
