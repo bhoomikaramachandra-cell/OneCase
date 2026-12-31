@@ -857,6 +857,8 @@ function parseCSV(text){
 const norm=s=>(s||"").replace(/\s+/g," ").trim();
 const key=s=>norm(s).toLowerCase();
 const col=(head,re)=>head.findIndex(h=>re.test(norm(h)));
+// a cleaned-up "Referred by (clean)" column wins over the raw form answer
+const refCol=(head,re)=>{ const c=col(head,/referr.*clean|clean.*referr|bde.*clean/i); return c>=0?c:col(head,re); };
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e;};
 const NS="http://www.w3.org/2000/svg";
@@ -1208,8 +1210,9 @@ const prev={}; let hiddenW=0;
 const BDE_FILLER=new Set("bde bd bdm mr mrs ms miss dr sir sirji ji jii bhai bhaiya bhaiyya bro maam mam madam madem team".split(" "));
 const BDE_NONE=/^(dont know|do not know|dont remember|not sure|not known|unknown|no idea|none|nil|na|no|no one|nobody|self|myself|not applicable|nothing)$/;
 function bdeWords(raw){
-  const w=(raw||"").toLowerCase().replace(/[’'`]/g,"").replace(/[^a-z]+/g," ").trim();
+  let w=(raw||"").toLowerCase().replace(/[’'`]/g,"").replace(/[^a-z]+/g," ").trim();
   if(!w||BDE_NONE.test(w)) return [];
+  w=w.replace(/\s+(from|of|at)\s+.*$/,"").trim(); // "Murtaza Patrawala from DBMCI" -> "Murtaza Patrawala"
   return w.split(" ").filter(x=>!BDE_FILLER.has(x));
 }
 const bdeKey=ws=>{ const l=ws.filter(x=>x.length>1); return (l.length?l:ws).map(bdeSound).join(" "); };
@@ -1235,7 +1238,7 @@ function applyBDE(){
   (RAW.w||[]).forEach(r=>{ r.bde=m(r.bdeRaw); r.rmBde=m(r.rmBdeRaw); }); (RAW.c||[]).forEach(r=>{ r.bde=m(r.bdeRaw); });
 }
 function parseWaitlist({head,data}){
-  const iRef=col(head,/referr/i), iCol=col(head,/college\s*name/i), iSt=col(head,/state/i), iAt=col(head,/submitted|ted at/i), iYr=col(head,/^year$/i), iAd=col(head,/admission/i), iSu=col(head,/sign\s*-?\s*(in|up)/i), iBm=col(head,/^bde['’]?s?$/i), iRm=col(head,/regional\s*manager/i);
+  const iRef=refCol(head,/referr/i), iCol=col(head,/college\s*name/i), iSt=col(head,/state/i), iAt=col(head,/submitted|ted at/i), iYr=col(head,/^year$/i), iAd=col(head,/admission/i), iSu=col(head,/sign\s*-?\s*(in|up)/i), iBm=col(head,/^bde['’]?s?$/i), iRm=col(head,/regional\s*manager/i);
   if(iCol<0) throw new Error("column 'College Name' not found");
   let rows=data.map(r=>({rmBde:iBm>=0?norm(r[iBm]):"", rm:iRm>=0?norm(r[iRm]):"", bde:norm(r[iRef]), college:norm(r[iCol]), state:norm(r[iSt]), at:iAt>=0?parseDate(r[iAt]):null, year:norm(r[iYr]), adm:iAd>=0?norm(r[iAd]):"", su:iSu>=0?suOf(r[iSu]):null}));
   SU.has=iSu>=0; RMV.has=iRm>=0;
@@ -1279,7 +1282,7 @@ function noPII(v,keepUrls){
   return t.replace(/\u0000(\d+)\u0000/g,(_,i)=>urls[+i]);
 }
 function parseCommittee({head,data}){
-  const iCol=col(head,/college\s*name/i), iSt=col(head,/state/i), iRef=col(head,/referr|bde/i), iAt=col(head,/submitted|ted at/i), iYr=col(head,/^year$/i), iAd=col(head,/admission/i), iSu=col(head,/sign\s*-?\s*(in|up)/i), iNm=col(head,/full\s*name/i), iWhy=col(head,/why\s*one\s*case/i), iVid=col(head,/video/i);
+  const iCol=col(head,/college\s*name/i), iSt=col(head,/state/i), iRef=refCol(head,/referr|bde/i), iAt=col(head,/submitted|ted at/i), iYr=col(head,/^year$/i), iAd=col(head,/admission/i), iSu=col(head,/sign\s*-?\s*(in|up)/i), iNm=col(head,/full\s*name/i), iWhy=col(head,/why\s*one\s*case/i), iVid=col(head,/video/i);
   const iCo=[1,2,3].map(n=>col(head,new RegExp("co.?organi[sz]er\\s*"+n,"i")));
   if(iCol<0) throw new Error("column 'College Name' not found");
   const rows=data.map(r=>{
