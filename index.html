@@ -1204,14 +1204,45 @@ async function load(name){
 }
 const prev={}; let hiddenW=0;
 
+// ---- BDE names: one person, one name ("AMAN SINGH", "Aman", "Aman ji" -> "Aman Singh")
+const BDE_FILLER=new Set("bde bd bdm mr mrs ms miss dr sir sirji ji jii bhai bhaiya bhaiyya bro maam mam madam madem team".split(" "));
+const BDE_NONE=/^(dont know|do not know|dont remember|not sure|not known|unknown|no idea|none|nil|na|no|no one|nobody|self|myself|not applicable|nothing)$/;
+function bdeWords(raw){
+  const w=(raw||"").toLowerCase().replace(/[’'`]/g,"").replace(/[^a-z]+/g," ").trim();
+  if(!w||BDE_NONE.test(w)) return [];
+  return w.split(" ").filter(x=>!BDE_FILLER.has(x));
+}
+const bdeKey=ws=>{ const l=ws.filter(x=>x.length>1); return (l.length?l:ws).map(bdeSound).join(" "); };
+const bdeSound=w=>w.replace(/(.)\1+/g,"$1"); // "faroook" = "farook", "mohammed" = "mohamed"
+const titleCase=ws=>ws.map(x=>x.length===1?x.toUpperCase()+".":x[0].toUpperCase()+x.slice(1)).join(" ");
+function buildBdeMap(raws){
+  const grp=new Map(); // sound key -> {set, forms:Map(display->count)}
+  raws.forEach(r=>{ const ws=bdeWords(r); if(!ws.length) return; const k=bdeKey(ws);
+    const g=grp.get(k)||{k,set:new Set(k.split(" ")),forms:new Map(),n:0,multi:/[\/|,&+]|\s-\s|\band\b/i.test(r)}; const d=titleCase(ws); g.forms.set(d,(g.forms.get(d)||0)+1); g.n++; grp.set(k,g); });
+  const G=[...grp.values()].sort((a,b)=>b.set.size-a.set.size);
+  const parent=new Map(G.map(g=>[g.k,g.k]));
+  const root=k=>{ while(parent.get(k)!==k) k=parent.get(k); return k; };
+  // a shorter name joins a longer one only when exactly one person could be meant
+  G.forEach(g=>{ const sup=new Set(G.filter(h=>!h.multi&&h.set.size>g.set.size&&[...g.set].every(x=>h.set.has(x))).map(h=>root(h.k)));
+    if(sup.size===1) parent.set(g.k,[...sup][0]); });
+  const disp=new Map();
+  G.forEach(g=>{ const r=root(g.k); if(r!==g.k) return; let best="",bn=-1; g.forms.forEach((n,d)=>{ if(n>bn){bn=n;best=d;} }); disp.set(r,best); });
+  return raw=>{ const ws=bdeWords(raw); if(!ws.length) return ""; const k=bdeKey(ws); return grp.has(k)?disp.get(root(k)):titleCase(ws); };
+}
+function applyBDE(){
+  const raws=[]; (RAW.w||[]).forEach(r=>{ raws.push(r.bdeRaw,r.rmBdeRaw); }); (RAW.c||[]).forEach(r=>raws.push(r.bdeRaw));
+  const m=buildBdeMap(raws);
+  (RAW.w||[]).forEach(r=>{ r.bde=m(r.bdeRaw); r.rmBde=m(r.rmBdeRaw); }); (RAW.c||[]).forEach(r=>{ r.bde=m(r.bdeRaw); });
+}
 function parseWaitlist({head,data}){
   const iRef=col(head,/referr/i), iCol=col(head,/college\s*name/i), iSt=col(head,/state/i), iAt=col(head,/submitted|ted at/i), iYr=col(head,/^year$/i), iAd=col(head,/admission/i), iSu=col(head,/sign\s*-?\s*(in|up)/i), iBm=col(head,/^bde['’]?s?$/i), iRm=col(head,/regional\s*manager/i);
   if(iCol<0) throw new Error("column 'College Name' not found");
   let rows=data.map(r=>({rmBde:iBm>=0?norm(r[iBm]):"", rm:iRm>=0?norm(r[iRm]):"", bde:norm(r[iRef]), college:norm(r[iCol]), state:norm(r[iSt]), at:iAt>=0?parseDate(r[iAt]):null, year:norm(r[iYr]), adm:iAd>=0?norm(r[iAd]):"", su:iSu>=0?suOf(r[iSu]):null}));
   SU.has=iSu>=0; RMV.has=iRm>=0;
   const before=rows.length; rows=rows.filter(r=>!WAITLIST_TEST_RE.test(r.bde)&&!WAITLIST_TEST_RE.test(r.college)); hiddenW=before-rows.length;
+  rows.forEach(r=>{ r.bdeRaw=r.bde; r.rmBdeRaw=r.rmBde; });
   newToast("waitlist",rows.length,"new waitlist entr","y","ies");
-  RAW.w=rows; syncFilterBar("w"); renderWaitlist(); renderExtras();
+  RAW.w=rows; applyBDE(); syncFilterBar("w"); renderWaitlist(); if(RAW.c){ syncFilterBar("c"); renderCommittee(); } renderExtras();
 }
 function renderWaitlist(){
   const rows=filterRows("w"), all=RAW.w||[];
@@ -1256,7 +1287,8 @@ function parseCommittee({head,data}){
     return {college:norm(r[iCol]), state:norm(r[iSt]), bde:norm(r[iRef]), at:iAt>=0?parseDate(r[iAt]):null, year:norm(r[iYr]), adm:iAd>=0?norm(r[iAd]):"", co, name:iNm>=0?norm(r[iNm]):"", why:iWhy>=0?noPII(r[iWhy]):"", vid:iVid>=0?noPII(r[iVid],true):""};
   }).filter(r=>r.college||r.co.length||r.bde);
   newToast("committee",distinct(rows,r=>key(r.college)),"new college","","s"," onboarded");
-  RAW.c=rows; syncFilterBar("c"); renderCommittee(); renderExtras();
+  rows.forEach(r=>{ r.bdeRaw=r.bde; });
+  RAW.c=rows; applyBDE(); syncFilterBar("c"); renderCommittee(); if(RAW.w){ syncFilterBar("w"); renderWaitlist(); } renderExtras();
 }
 function renderCommittee(){
   const rows=filterRows("c");
