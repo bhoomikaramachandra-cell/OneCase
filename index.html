@@ -1213,11 +1213,14 @@ function bdeWords(raw){
   let w=(raw||"").toLowerCase().replace(/[’'`]/g,"").replace(/[^a-z]+/g," ").trim();
   if(!w||BDE_NONE.test(w)) return [];
   w=w.replace(/\s+(from|of|at)\s+.*$/,"").trim(); // "Murtaza Patrawala from DBMCI" -> "Murtaza Patrawala"
-  return w.split(" ").filter(x=>!BDE_FILLER.has(x));
+  const ws=w.split(" ").filter(x=>!BDE_FILLER.has(x)), j=ws.join(" ");
+  if(/^(the )?dbmci( group| one| official| office| ho)?$/.test(j)) return ["dbmci","group"]; // Dbmci, Dbmci Group -> DBMCI Group
+  if(/^(my )?(batch ?mates?|batch)$/.test(j)) return ["batchmates"];                         // Batchmate, Batchmates -> Batchmates
+  return ws;
 }
 const bdeKey=ws=>{ const l=ws.filter(x=>x.length>1); return (l.length?l:ws).map(bdeSound).join(" "); };
 const bdeSound=w=>w.replace(/(.)\1+/g,"$1"); // "faroook" = "farook", "mohammed" = "mohamed"
-const titleCase=ws=>ws.map(x=>x.length===1?x.toUpperCase()+".":x[0].toUpperCase()+x.slice(1)).join(" ");
+const titleCase=ws=>ws.map(x=>x==="dbmci"?"DBMCI":x.length===1?x.toUpperCase()+".":x[0].toUpperCase()+x.slice(1)).join(" ");
 function buildBdeMap(raws){
   const grp=new Map(); // sound key -> {set, forms:Map(display->count)}
   raws.forEach(r=>{ const ws=bdeWords(r); if(!ws.length) return; const k=bdeKey(ws);
